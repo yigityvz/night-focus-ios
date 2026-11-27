@@ -1,0 +1,47 @@
+# macOS / IDE
+.DS_Store
+.idea/
+*.iml
+*.swp
+
+# Local-only and secrets
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.cer
+*.p8
+*.pem
+secrets/
+
+# Android
+.gradle/
+**/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Xcode / Swift
+DerivedData/
+.build/
+*.xcuserstate
+xcuserdata/
+*.xcresult
+*.ipa
+*.dSYM/
+
+# Generated
+*.log
+coverage/
+
+# Xcode
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.ipa
+*.dSYM.zip
+.env

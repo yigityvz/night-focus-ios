@@ -1,0 +1,40 @@
+name: Bug report
+description: Reproducible issue on a specific build/device
+title: "[bug][platform] Short summary"
+labels: ["type:bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: App build and commit SHA
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device model / OS version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs / screenshots (redacted)
+  - type: checkboxes
+    id: severity
+    attributes:
+      label: Release blocker assessment
+      options:
+        - label: Safety, alarm, emergency access or lasting lock issue?
+        - label: Unconsented data, permissions or privacy issue?
