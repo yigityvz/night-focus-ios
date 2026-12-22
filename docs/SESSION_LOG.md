@@ -25,3 +25,18 @@ Append only. Each log entry contains outcome, issue, branch, commits/PRs, tests,
 - What I learned:
 - Blockers:
 - Next one action:
+
+## 2026-12-22 — Preparation v2.0
+
+- Working agreement and platform roadmaps approved.
+- Preparation branch: docs/preparation-v2
+- Development branch: feat/ios-foundation
+- Last verified remote commit: f4233c9
+- Development issue: #1 (OPEN)
+- Local Xcode project preserved.
+- Duplicate documents archived.
+- Project state and handoff instructions updated.
+- Physical-device build not verified.
+- No development subphase completed.
+- Next: commit preparation documents and open PR.
+- Development entry point: I00.1.

@@ -1,306 +1,517 @@
-# NIGHT FOCUS | iOS Native Geliştirme İş Planı
+# NIGHT FOCUS
 
-**Sürüm:** 1.1 · **Tarih:** 27.11.2026 · **Durum:** Planlandı, geliştirme başlamadı  
-**Stack:** Swift, SwiftUI, Swift Concurrency, FamilyControls, DeviceActivity, ManagedSettings, ManagedSettingsUI, App Groups, XCTest / Swift Testing, Xcode, TestFlight  
-**Bağımlılık:** `WORKING_AGREEMENT.md`, `DESIGN_HANDOFF.md`, `PROJECT_STATE.md`
+## iOS geliştirme yol haritası
 
-## 1. iOS ürün sözleşmesi ve gerçekçi vaat
+Swift • SwiftUI • Gerçek cihaz • App Store
 
-Katı Mod, izin verilmiş kapsam dışında kalan uygulamalara **Screen Time shield** uygulamayı hedefler; iPhone'un ana ekranını tam anlamıyla Phone + Clock'a dönüştürmek veya işletim sisteminin tüm kullanımını kilitlemek mümkün kabul edilmez. Esnek Mod, kullanıcının sistem seçicisinden seçtiği uygulama ve kategorileri kısıtlar. Kullanıcı kendi cihazındaki yetkileri yönetebilir. Phone, Clock, acil durumlar, erişilebilirlik ve desteklenen sistem uygulamaları için davranış **fiziksel iPhone üzerinde doğrulanmadan** ürün vaadi yapılmaz.
+NF-IOS-ROADMAP / v2.0 / 22 Aralık 2026
 
-Screen Time API'nin `FamilyControls` yetkisi gerekir; dağıtım için Apple Developer hesabından **Family Controls distribution entitlement** talep edilmesi gerekir; ilgili extension target'larının yetkileri ayrı kontrol edilecektir. Simulator yalnız UI/test yardımcı aracıdır; Screen Time engelleme testinin yerine geçmez.
+Çalışma Kuralları v2.0 ile uyumlu uygulama ve öğrenme planı. Amaç: güvenli, yayınlanabilir bir native iOS ürünü geliştirirken teknik mülakatlarda anlatılabilir mühendislik deneyimi kazanmak.
 
-Apple dokümantasyonuna göre `DeviceActivityMonitor` callback'leri cihaz kullanım anına bağlı çalışabilir. Tam olarak 00:00:00'da ekran kapalıyken gerçekleşecek arka plan davranışı garanti edilmez. Kullanıcının cihazı yeniden kullanmaya başladığında doğru kısıtlama durumuna ulaşması test edilir.
+### Okuma kılavuzu
 
-**Katı Mod çıkışı:** Kullanıcı uygulamamızın içinde normal erken çıkışı başlatabilir; 60 saniyelik düşünme + onay + geceyi 'erken sonlandırıldı' sayma hedeflenir. `ShieldActionDelegate` ile doğrudan herhangi bir uygulamayı açan veya uzun özel ekrana geçen tam serbest bir UI varsayılmaz. Gerekirse shield üzerindeki buton daha sade kalır; normal çıkış ana uygulamadan yapılır.
+Her ana fazın kendi sayfası ve sabit kimliği vardır. Alt fazlar sırayla yürütülür; her alt faz bir veya birkaç küçük göreve bölünür. Bu belge yapılacakları tanımlar, gerçekleşmiş ilerleme kaydı değildir.
 
-## 2. Öğrenme yolu: hatırlanan bilgi varsayılmayacak
+### Faz haritası
 
-Her modülde: kavramın sade anlatımı → 5–15 satırlık izole örnek → gerçek modül → hata yakalama → test → GitHub PR → kullanıcının kendi sözleriyle 3 maddelik tekrar. iOS'a özgü konular: Swift `struct/class`, optional, protocol, error handling, async/await, `@MainActor`, `Observable` / ViewModel yaklaşımı, SwiftUI state, dependency injection, App lifecycle, extension lifecycle, entitlement, local storage ve CI.
+I00  |  Geliştirme ortamı ve ilk çalışan uygulama  ·  s. 3
 
-**Mimari başlangıç:** Feature-first klasörler; `Presentation` (View + ViewModel), `Domain` (UseCase, policy, model, protocol), `Data` (repositories), `Platform` (Screen Time adapters). Başlangıçta çok katmanlı framework/modül bölünmesi yok. iOS API çağrıları `ScreenTimeControlling` gibi arayüzler arkasında tutulur, böylece unit test mümkündür. Extension dosyaları Xcode target gerekliliklerine göre ayrı.
+I01  |  Screen Time fizibilitesi  ·  s. 4
 
-Önerilen ağaç (taslak):
+I02  |  Ürün kapsamı ve UI/UX tasarım onayı  ·  s. 5
 
-```
-NightFocus/
-  App/
-  Core/{DesignSystem,Models,Time,Logging}
-  Features/{Onboarding,Home,Routines,Modes,Commitment,History,Settings}
-  Domain/{Protocols,UseCases,Policies}
-  Data/{Local,Repositories}
-  Platform/{FamilyControls,DeviceActivity,ManagedSettings}
-  Extensions/{DeviceActivityMonitor,ShieldConfiguration,ShieldAction}
-  Tests/{Unit,Integration,UITests}
-```
+I03  |  Mimari ve uygulama iskeleti  ·  s. 6
 
-## 3. Faz ve bağımlılık haritası
+I04  |  Yerel veri ve gece planlama motoru  ·  s. 7
 
-| Faz | Başlık | Önkoşul | Çıkış kanıtı |
-|---|---|---|---|
-| I00 | Xcode + GitHub ortamı | G0 | Build, ilk PR |
-| I01 | Screen Time fizibilite | I00 | Gerçek iPhone shield videosu |
-| I02 | UI iskeleti + tasarım sistemi | G3, I01 | Ekran akışı UI test |
-| I03 | Domain / gece planlama motoru | I02 | Gece yarısı unit testleri |
-| I04 | İzinler + uygulama seçimi | I03 | Picker, izin hata akışı |
-| I05 | DeviceActivity zamanlama | I04 | Tekrar eden gecelik test |
-| I06 | Katı / Esnek enforcement | I05 | Mod bazlı gerçek cihaz testleri |
-| I07 | Taahhüt ve çıkış | I06 | 60 saniye + güvenli çıkış kanıtı |
-| I08 | Kalıcılık / hata kurtarma | I07 | Reboot, timezone ve izin matrisi |
-| I09 | Geçmiş / gizlilik | I08 | Kayıt doğruluğu, veri silme |
-| I10 | Otomasyon / kalite | I09 | CI + smoke + accessibility |
-| I11 | TestFlight beta | I10 | Beta geri bildirimleri ve düzeltmeler |
-| I12 | App Store teslimi | I11, entitlement | Review sonucu / release tag |
-| I13 | Yayın sonrası bakım | I12 | Triaged issues, hotfix rehberi |
+I05  |  İzinler ve gerçek zamanlı kısıtlama motoru  ·  s. 8
 
-Aşağıdaki sıra bir öğrenme ve teslimat planıdır. I01 başarısızsa I02'den önce ürün taahhütleri ve ekranlar güncellenir. Her faz ayrıca ortak G kapılarına bağlıdır.
+I06  |  Onboarding ve günlük kullanıcı deneyimi  ·  s. 9
 
-## I00 — Geliştirme ortamı ve kaynak kontrolü
+I07  |  Erken çıkış, geçmiş ve başarı serisi  ·  s. 10
 
-**Amaç:** Xcode projesinin nerede olduğunu, simulator ile gerçek cihaz farkını, provisioning ve git akışını öğrenmek.
+I08  |  Kalite, otomasyon ve performans  ·  s. 11
 
-**Uygulama:** Xcode sürümü/Swift toolchain ve developer team kontrolü; yeni SwiftUI app target, deployment target kararı (gerçek cihaz & SDK uyumluluğuna göre); basit `Hello, Night Focus` ekranı; `.gitignore`, README, derleme, commit. Bundle ID kalıcı markaya karar verilene kadar kontrollü seçilmeli.
+I09  |  Dağıtım hazırlığı ve TestFlight  ·  s. 12
 
-**Öğren:** Swift program giriş noktası, `@main`, View yapısı, Xcode schemes, signing, `git status/add/commit/push`, branch vs commit vs PR.
+I10  |  App Store incelemesi ve canlı yayın  ·  s. 13
 
-**Test:** Debug build simulator'da açılır, gerçek cihazda temel build denenir; kurulum adımları kayıt edilir.
+## Çalışma protokolü
 
-**GitHub:** `IOS-001` issue, `feat/ios-foundation` branch, ilk PR, ekran görüntüsü ve build çıktısı, `PROJECT_STATE` güncellemesi.
+Onaylı sözleşme: Night Focus Çalışma Kuralları v2.0. Eski roadmap ve çalışma sözleşmesiyle çelişen GitHub ritminde yeni karar geçerlidir.
 
-**Kabul:** Proje repo içinden açılıp tek komut / Xcode run ile çalışır; kurulum yönergesi başkasınca tekrarlanabilir.
+### Her cevapta
 
-## I01 — Screen Time fizibilite spike (erken kritik kapı)
+Aktif faz/alt faz → bugünkü tek hedef → kısa kavram ve neden → kesin dosya yolu veya komut → beklenen çıktı → kullanıcıdan doğrulama. Kod İngilizce, açıklamalar Türkçe. Kullanıcı kodu kendisi yazar; Codex yalnız tasarım için.
 
-**Amaç:** Ekran tasarımına yoğunlaşmadan API'nin gerçek yeteneklerini kanıtlamak.
+### Alt faz kapanışı
 
-**Uygulama:** Family Controls capability, `AuthorizationCenter.requestAuthorization(for: .individual)`; `FamilyActivityPicker` ile bir uygulama seç; `ManagedSettingsStore.shield.applications` ile engelle; kaldırt; DeviceActivity interval test; `.all(except:)` kategorilerinin davranışını temel sistem işlevleri için kontrollü test et; Shield UI ve button sınırlarını test et. Distribution entitlement başvurusunun gereken target'larını belirle.
+Yerel test ve durum dosyası güncellemesi. Gerektiğinde local commit; push ve PR zorunlu değil. Yeni sohbete geçerken yerel değişiklikleri de aktar.
 
-**Öğren:** iOS entitlements, kullanıcı yetkisi, opaque token, App Extension/host App farkı, sistem shield, Apple dağıtım yetkisi.
+### Ana faz kapanışı
 
-**Test:** Gerçek iPhone, iOS sürümü, cihaz saati, izin ekranı ve engellenen uygulama videosu; izin reddi/revoke; kapsamlı engelleme istisnaları; cihazın sistem işlevlerine erişim. Kayda `POC_IOS.md` yaz.
+Issue ve branch → kabul kriterleri → test kanıtı → dokümanlar → commit/push → PR review → merge → main doğrulama. Merge öncesi READY_FOR_REVIEW; kanıt ve merge sonrası DONE. Her fazda 2–4 mülakat sorusu ve güçlü cevap noktaları LEARNING_LOG.md dosyasına eklenir.
 
-**GitHub:** `spike/ios-screen-time`, `type:spike` Issue, bulgular ve 'kanıtlandı / belirsiz / mümkün değil' matrisi, ADR-0002 kararı.
+### Durum ve mevcut başlangıç
 
-**Kabul:** Seçilen 1 uygulama engellenir ve kaldırılır veya başarısızlık açıkça kanıtlanıp alternatif kapsam kararlaştırılır. 'Katı mod çalışır' demek için yeterli değildir.
+Son doğrulanan uzak iOS commit f4233c9; Issue #1 açık. Xcode projesi yerelde oluşturuldu; feat/ios-foundation ekran görüntüsünde görüldü. Gerçek iPhone build henüz doğrulanmadı. İlk iş I00.1 ile yerel durumu kontrol etmek; ardından I00.2. Diğer fazlar NOT_STARTED.
 
-## I02 — Ortak tasarıma uygun SwiftUI UI iskeleti
+### Durum etiketleri
 
-**Amaç:** Figma/Codex tasarımını *kod üretmeden*, bileşenlerine ayırıp SwiftUI'da kendi elimizle uygulamak.
+NOT_STARTED / IN_PROGRESS / BLOCKED / READY_FOR_REVIEW / DONE / DEFERRED. Alt faz tamamlanabilir ancak ana faz merge olmadan kapanmaz. Bu planın numaralandırması yeni öneridir; eski roadmap ile eşleştirme ilk fazda yapılır.
 
-**Uygulama:** Colors/typography/spacing tokens; `PrimaryButton`, `ModeCard`, `StatusBanner`, `RoutineTimeRow` gibi bileşenler; Home, Mode Selector, Routine Editor, Permissions ve Settings navigasyon iskeleti; light/dark ve dynamic type.
+### Güvenlik ve kapsam
 
-**Öğren:** SwiftUI layout, navigation, `@State`, binding, View composition, preview, native sheet, localization.
+Local-first, hesapsız MVP. VDS, ödeme, partner senkronizasyonu ve analitik zorunlu değil. Acil arama, alarm, erişilebilirlik ve cihaz sahibi kontrolü korunur. Katı Mod ancak gerçek cihazda kanıtlanan sınırlar içinde uygulanır.
 
-**Test:** Ekranların boş/loading/permission denied durumları; küçük ekran, Large Text, VoiceOver; snapshot ya da UI smoke test.
+## I00 | Geliştirme ortamı ve ilk çalışan uygulama
 
-**GitHub:** `feat/ios-design-system`, UI ekranları screenshot, `design` label, design-review PR.
+Ön koşul: Başlangıç; mevcut yerel proje korunur.
 
-**Kabul:** Kullanıcı gerçek kısıtlama başlamadan rutin oluşturma akışını maket state ile tamamlayabilir.
+Öğrenilecekler: Xcode, Swift temelleri, signing, Git
 
-## I03 — Domain modeli ve gece zaman motoru
+### I00.1  Mevcut durumu doğrula
 
-**Amaç:** Zaman kurallarını UI ve Apple API'sinden bağımsız güvenilir saf mantık olarak yazmak.
+Repo kökünde git status -sb, git branch --show-current, git log -1 --oneline çalıştır. Xcode projesinin repo içinde olduğunu ve mevcut Issue #1 kapsamını kontrol et. Yeni proje oluşturma.
 
-**Uygulama:** `Routine(id, mode, startLocalTime, endLocalTime, weekdays, enabled)`, `Session`, `SessionOutcome`, `ExitReason`, `PermissionState` modelleri; gece yarısı kesişimi; tekrar günlerini başlangıç gününe göre yorumlama; aktive / bitiş hesaplama; aynı aralık/çakışma doğrulama; injectable `Clock`.
+### I00.2  Gerçek iPhone kurulumu
 
-**Öğren:** Swift enum, value semantics, protocol, dependency injection, test doubles, timezone, `Calendar` ve `DateComponents`.
+Signing & Capabilities altında Team ve bundle identifier kontrol et. Developer Mode ve cihaz eşleştirmesini doğrula; cihazı seçip Cmd+R ile varsayılan ekranı aç. Minimum OS kararını ayrı kaydet.
 
-**Test:** 23:59->00:01, 00:00->08:00, hafta içi/hafta sonu, DST atlama ve geri alma, timezone değiştirme, aynı gün başlangıç-bitiş; uç örnekler için birim test.
+### I00.3  Swift ve SwiftUI başlangıcı
 
-**GitHub:** `feat/ios-scheduling-domain`, unit test workflow başlangıcı, PR'de test tablosu.
+let/var, türler, optional, struct, protocol, App, View, body, VStack ve modifier kavramlarını küçük Night Focus ekranında uygula. @State ile bir düğmenin ekranı değiştirmesini dene.
 
-**Kabul:** Zaman hesaplarının sonucu gerçek zamandan bağımsız deterministik testlerde doğrulanmıştır.
+### I00.4  İlk test ve proje düzeni
 
-## I04 — İzin ve uygulama seçim akışı
+Swift Testing veya mevcut test altyapısıyla basit bir test yaz; Xcode test navigator ve breakpoint kullan. README çalıştırma talimatlarını güncelle. Simulator uyumluluğunu ayrıca kontrol et.
 
-**Amaç:** İzinlerin güvenli, anlaşılır, geri alınabilir olmasını sağlamak.
+### Kabul kriteri / Definition of Done
 
-**Uygulama:** İzin gereksinimi ekranı; authorization state; `FamilyActivityPicker`; seçilen opaque application/category tokens saklama yöntemi (App Group veri paylaşımı gereksinimiyle); izin verilmediyse alternatif deneyim; gizlilik açıklamaları.
+Gerçek cihazda build ve açılış kanıtı; ilk test sonucu; repo içinde Xcode dosyaları.
 
-**Öğren:** Permission lifecycle, user consent, `Codable`, local persistence, App Groups, dependency boundaries.
+### Mülakat hazırlığı
 
-**Test:** İlk kurulum, tekrar yetki, reddetme, revocation, app picker cancel, boş seçim, reset, reinstall; hassas verinin loglara yazılmaması.
+Signing ile provisioning farkı nedir? SwiftUI body ne zaman yeniden değerlendirilir?
 
-**GitHub:** `feat/ios-authorization-picker` + PR, izin ekranı kayıtları.
+### GitHub kapanışı
 
-**Kabul:** Kullanıcı izin vermeden gerçek kısıtlama aktifmiş gibi gösterilmez; yeniden izin verme akışı anlaşılır.
+Mevcut Issue #1 ve feat/ios-foundation doğrulanır; ilk kod PR’ı. Ortak ana faz kapanış protokolü uygulanır.
 
-## I05 — DeviceActivity programlayıcısı
+## I01 | Screen Time fizibilitesi
 
-**Amaç:** Uygulama açık olmasa bile desteklenen sistem mekanizmasıyla gecelik programı izlemek.
+Ön koşul: I00; Apple hesabı ve fiziksel cihaz.
 
-**Uygulama:** `DeviceActivityCenter.startMonitoring`; `DeviceActivitySchedule` ve monitor extension; `intervalDidStart` / `intervalDidEnd` olayları; ortak durum bilgisini App Groups üzerinden paylaşma; çakışan rutinlerin işlenme stratejisi; program değişikliklerinde eski monitoring'i kapatma.
+Öğrenilecekler: FamilyControls, ManagedSettings, DeviceActivity, entitlement, extension
 
-**Öğren:** App Extension lifecycle, background scheduling limits, extension crash/log diagnostics, state synchronization.
+### I01.1  Resmî API ve yetki araştırması
 
-**Test:** 2 dakika sonraya planla, ekran kilitliyken/sistem kullanılırken, uygulama force quit, tekrar eden aralık, eski program düzenleme; dakikalık gecikmeyi gerçek ölç ve raporla (tam zaman garantisi yok).
+Individual authorization, Family Controls capability, development ve distribution entitlement ayrımını Apple belgelerinden doğrula. Üyelik veya onay engelini kaydet; dağıtım yetkisini erken talep etme yolunu incele.
 
-**GitHub:** `feat/ios-deviceactivity` PR, test videosu ve log özetleri.
+### I01.2  İzin prototipi
 
-**Kabul:** Başlangıç/bitiş, test edilen cihaz ve koşullarda beklenen davranışı gösterir; kısıtlar açık belgelenir.
+AuthorizationCenter ile bireysel izin iste; async/await, do/catch ve izin reddi durumunu öğren. İzin verilmediğinde kullanıcıya açık durum göster.
 
-## I06 — Katı/Esnek engelleme ve shield görünümü
+### I01.3  Seçim ve shield
 
-**Amaç:** Modlara göre farklı seçki politikaları ve erişim kısıtlamaları uygulamak.
+FamilyActivityPicker ile zararsız bir test uygulaması seç; opaque token kavramını öğren. ManagedSettingsStore ile geçici shield uygula ve temizle; arama ve alarmı etkileme.
 
-**Uygulama:** `ScreenTimeController` adapter; esnekte seçilen token'lar, katıda destekleniyorsa `.all(except: ...)`; `ShieldConfigurationDataSource` ile platform izinli özelleştirme; Phone/Clock/sistem uygulamaları ve web domain kısıtlarının sınırlarını belgelemek; korunması gereken erişimlere dokunmamak.
+### I01.4  Zamanlı engelleme deneyi
 
-**Öğren:** Strategy pattern, platform abstraction, app/category token semantics, UI extension design limitations.
+DeviceActivityMonitor extension oluştur; target üyeliği, entitlement ve gerekirse App Group yapılandır. Kısa test aralığında başlangıç/bitiş callback ve uygulama kapalıyken davranışı ölç.
 
-**Test:** Modlar arası değişim, allowlist, uygulama dışı/harici browser, install edilen yeni app, sistem uygulamaları, yanlışlıkla kendi uygulamasını engelleme; gerçekten engellenenlerin listesi.
+### I01.5  Katı Mod sınırları
 
-**GitHub:** `feat/ios-mode-enforcement`, ADR 'Strict Mode support matrix'.
+Kategori ve istisna davranışını güvenli küçük deneylerle araştır; Phone, Clock, acil erişim, izin iptali, kaldırma ve sistem kontrolü korunmalı. Tam cihaz kilidi veya saniye kesinliği vaat etme.
 
-**Kabul:** Yayın metninde hangi uygulamaların engellenebildiği ölçülmüş ve kanıtlanmış; garanti edilmemiş 'tam kilit' vaadi yok.
+### I01.6  Go/no-go kararı
 
-## I07 — Taahhüt / erken çıkış / güvenli erişim
+Gerçek cihaz sonuçlarını tabloya kaydet. Katı Mod tam uygulanamıyorsa güvenli kapsam öner ve kullanıcı onayı al. Distribution entitlement belirsizliğini ayrı izle.
 
-**Amaç:** Dürtüsel çıkışı zorlaştırmak ama güvenliği ve cihaz sahibinin kontrolünü korumak.
+### Kabul kriteri / Definition of Done
 
-**Uygulama:** Uygulama içindeki 60 saniye bekleme + nedeni seçme/yazma + ikinci onay; durumlara göre erişimi yeniden açma; o gecenin sonucu `earlyExit`, `completed`, `unverified`; shield action'un sınırlamalarına uygun alternatif kopya; time-dependent test clock.
+İzin, seçili uygulama shield ve geri açılma kanıtı; zamanlama deneyi; platform sınırları ve dağıtım riski yazılı.
 
-**Öğren:** state machine, cancellation, time-based UI, monotonic timer kavramı, accessible dialog, debouncing.
+### Mülakat hazırlığı
 
-**Test:** beklerken arka plana gitme, uygulamayı kapatma, çoklu onay, telefon yeniden başlatma, acil erişim, kullanıcı izin iptali, eksik event; yanlış ceza verilmediğini test et.
+App extension neden ayrı süreçtir? Opaque token nedir? async/await hata yönetimi nasıl yapılır?
 
-**GitHub:** `feat/ios-commitment`, PR’de güvenlik değerlendirmesi ve test videosu.
+### GitHub kapanışı
 
-**Kabul:** Normal gönüllü çıkış kayıtlı; acil ve teknik hata durumları cezalandırılmıyor; uygulama OS-level kilit iddia etmiyor.
+Spike issue, deney raporu, karar kaydı ve PR. Ortak ana faz kapanış protokolü uygulanır.
 
-## I08 — Kalıcı durum, hata kurtarma ve gözlemlenebilirlik
+## I02 | Ürün kapsamı ve UI/UX tasarım onayı
 
-**Amaç:** Yeniden açıldığında gerçek durumla UI'nin tutarlı olmasını sağlamak.
+Ön koşul: I01 bulguları; mevcut Codex tasarımları.
 
-**Uygulama:** Local repository, App Groups dosya/tercih senkronu, izin durumunun her açılışta kontrolü, state reconciliation, korumalı local logging, migration şeması. Gereksiz analitik / sunucu yok.
+Öğrenilecekler: HIG, design tokens, erişilebilirlik, kullanıcı akışı
 
-**Öğren:** repositories, migration/versioning, error modeling, privacy by design, local diagnostics.
+### I02.1  Tasarım teslimini incele
 
-**Test:** cihaz restart, uygulama reinstall (persist garantisi varsayma), saat dilimi, yaz saati, izin iptali, app upgrade, bozuk kayıt; senaryo bazlı hata envanteri.
+Mevcut Figma/link/ekranları al; yeniden üretmeden ekran envanteri çıkar. Tasarımın platform API sınırlarına uymayan vaatlerini işaretle.
 
-**GitHub:** `fix/ios-recovery`, `docs/ios-recovery-matrix`, PR.
+### I02.2  Akışları kesinleştir
 
-**Kabul:** Tutarsız oturumlarda sistem ne yaptığını açık gösterir ve erişimi yanlışlıkla kapalı bırakmaz.
+Onboarding, izin, mod, uygulama seçimi, saat planı, Home, aktif oturum, erken çıkış, History ve Settings akışlarını çiz; izin reddi ve boş durumları ekle.
 
-## I09 — Geçmiş, istatistik ve veri kontrolü
+### I02.3  Tasarım sistemi
 
-**Amaç:** Öz denetimi destekleyen ama yanıltıcı olmayan göstergeler sunmak.
+Renk, tipografi, spacing, ikon, component ve durum varyantlarını tanımla. Dark/light, Dynamic Type, VoiceOver, kontrast ve küçük iPhone ekranını kontrol et.
 
-**Uygulama:** tamamlanan / erken biten / doğrulanamayan oturumlar; başarı serisi; yerel kayıt temizleme / sıfırlama; şeffaf veri kullanım ekranı; sağlık iddiası olmayan metinler.
+### I02.4  İçerik ve handoff
 
-**Öğren:** local aggregation, query models, predictable state, privacy notice, basic analytics without tracking.
+TR/EN metinleri, sistem izin açıklamaları, hata mesajları, tasarım sürümü ve export varlıklarını kaydet. Kullanıcı onayı olmadan nihai tasarım sayma.
 
-**Test:** 7 günlük seri, acil durum, izin kaybı, çift event, silinen verilerin geri görünmemesi; ekran/VoiceOver smoke.
+### Kabul kriteri / Definition of Done
 
-**GitHub:** `feat/ios-history`, history test fixture ve PR.
+Onaylı ekran listesi, akışlar, tokenlar, erişilebilirlik ve tasarım bağlantısı.
 
-**Kabul:** İstatistikler manuel test verileriyle birebir uyumlu, 'uyudu' gibi ölçülmeyen sonuçlar yok.
+### Mülakat hazırlığı
 
-## I10 — Otomatik test, CI/CD ve performans
+Native UI neden önemlidir? Dynamic Type ve VoiceOver nasıl desteklenir?
 
-**Amaç:** Başka oturumda bile proje sağlığını ölçebilecek otomasyon kurmak.
+### GitHub kapanışı
 
-**Uygulama:** Swift Testing/XCTest unit + UI, test plan; mock ScreenTime adapter; `xcodebuild` komutlarının dökümü; GitHub Actions `macos` runner uygulanabilirliği ve maliyetini kontrol et; test artifact, formatter/linter seçimi, Instruments kontrolü, crash and privacy review.
+Design handoff, ekran kabul kriterleri, milestone ve PR. Ortak ana faz kapanış protokolü uygulanır.
 
-**Öğren:** deterministic tests, UI automation limits, CI runner/certificates, build logs, code review and branch rulesets.
+## I03 | Mimari ve uygulama iskeleti
 
-**Test:** `I03` zaman motoru testleri, izin red, erken çıkış, state recovery, localization, VoiceOver, battery / memory smoke, cihaz matrisi.
+Ön koşul: I00–I02; onaylı kapsam.
 
-**GitHub:** `ci/ios-checks`, Actions ve badge, required check (uygunsa), protected main, test report PR.
+Öğrenilecekler: Swift, MVVM, Observation, DI, navigation, SPM
 
-**Kabul:** Testler belgeli komutla çalışır, critical flows gerçek iPhone'da tekrar test edilmiştir.
+### I03.1  Domain modelleri
 
-## I11 — TestFlight beta ve mağaza hazırlığı
+Routine, FocusMode, SessionStatus ve SessionOutcome için enum/struct tasarla; value/reference semantics, Codable, Equatable ve optional kavramlarını uygula.
 
-**Amaç:** Geliştirici dışı kullanıcıların kurup anlayabileceği beta.
+### I03.2  Katmanlar ve bağımlılıklar
 
-**Uygulama:** App ID / signing / provisioning, Family Controls distribution entitlement ve extensions, App Store Connect ürün kaydı, privacy policy URL, App Privacy formu, açıklamalar / screenshots, internal TestFlight, harici beta gerekiyorsa review; izin video / troubleshooting.
+Features, Domain, Data, Platform, DesignSystem gibi sade klasörler kur. View ile iş mantığını ayır; protocol ve constructor injection ile fake servis kullan. Gereksiz Clean Architecture katmanları ekleme.
 
-**Öğren:** archive/export, build number/version, App Store Connect, crash feedback, privacy disclosures.
+### I03.3  State ve concurrency
 
-**Test:** temiz cihaz onboarding, izin, program, kapanma, acil erişim, revocation, restore, ekran boyutları, dark/light, hata raporu; beta checklist ve bug triage.
+@State, @Binding, @Observable (minimum OS uygunsa), environment, @MainActor, Task ve cancellation farklarını küçük ekranla öğren. Alternatif ObservableObject yaklaşımını tanı.
 
-**GitHub:** Milestone `M3 Beta`, `v0.9.0-beta` tag (gerçek build sonrası), release note taslağı.
+### I03.4  Navigasyon ve tasarım bileşenleri
 
-**Kabul:** Beta kurulumu ve temel gece senaryosu gerçek kullanıcı tarafından açıklama gerektirmeden tamamlanmıştır.
+TabView, NavigationStack, sheet, reusable button/card ve renk kaynakları oluştur. Mock verilerle Home/History/Settings geçişlerini çalıştır.
 
-## I12 — App Store gönderim / dağıtım
+### I03.5  Test ve bağımlılık yönetimi
 
-**Amaç:** Mağaza politikalarıyla uyumlu ve doğru açıklamalı sürüm.
+Swift Package Manager mantığını öğren; ihtiyaç yoksa paket ekleme. Fake servis ile ViewModel/domain testi ve temel UI smoke testi yaz.
 
-**Uygulama:** entitlement etkin, tüm target'lar doğru imzalı; gerçek fonksiyonları aşmayan ürün metni; yaş aralığı, veri toplama beyanı, support/privacy URL, reviewer notes (Screen Time nasıl açılır), ekran kayıtları, mağaza başvurusu; olası review reddinde düzeltme döngüsü.
+### Kabul kriteri / Definition of Done
 
-**Öğren:** semver, release train, store review, phased release, incident management.
+Mock verili gezilebilir uygulama; ayrılmış iş mantığı ve testler.
 
-**Test:** release config smoke, app update, izin durumu migration, kısıtlamaların kaldırılması, store metadata eşleşmesi.
+### Mülakat hazırlığı
 
-**GitHub:** `release/ios-1.0.0`, `v1.0.0-ios` tag / Release, changelog, issue/milestone kapanışı **yalnız gerçek yayın gerçekleşince**.
+MVVM neyi çözer? Dependency injection ve protocol neden kullanılır? @State ile @Binding farkı?
 
-**Kabul:** App Store onayı ve mağaza URL'si kaydedildiğinde tamamlandı; yalnızca 'submitted' ise bekliyor.
+### GitHub kapanışı
 
-## I13 — Yayın sonrası bakım
+Mimari ADR, dosya yapısı ve review odaklı PR. Ortak ana faz kapanış protokolü uygulanır.
 
-**Amaç:** Kullanıcı geri bildirimini öğrenme ve ürün kalitesine dönüştürmek.
+## I04 | Yerel veri ve gece planlama motoru
 
-**Uygulama:** crash triage, store yorumları, permission destek rehberi, kritik hotfix akışı, OS güncellemesi regresyon testi, GitHub backlog.
+Ön koşul: I03; domain modelleri.
 
-**Öğren:** semantic versions, root cause, regression prevention, observability without sensitive data.
+Öğrenilecekler: Calendar, DateComponents, persistence, migration, unit tests
 
-**GitHub:** `bug` issue şablonu, hotfix branch, Patch Release, changelog, retrospective.
+### I04.1  Veri saklama kararı
 
-**Kabul:** Tekrarlanabilir yayın sonrası destek ve güvenli geri alma yöntemi belgeli.
+UserDefaults/AppStorage küçük ayarlar; SwiftData veya dosya tabanlı saklama oturum geçmişi için değerlendir. Minimum OS, migration ve extension erişimini dikkate al; seçimi gerekçelendir.
 
-## 4. iOS kabul ve test matrisi
+### I04.2  Routine repository
 
-| Test ID | Senaryo | Beklenti |
-|---|---|---|
-| IOS-T01 | İzin verilmedi / geri alındı | Kısıtlı değilse 'aktif' denmez; yeniden izin UI'si |
-| IOS-T02 | 00:00–08:00 gün değiştirme | Önceden belirlenen yerel geceye ait doğru sonuç |
-| IOS-T03 | Bir uygulama seçme ve engelleme | Gerçek cihazda shield görünür; kaldırılabilir |
-| IOS-T04 | Geniş kategori + istisna | İstisnaların sınırları test kaydında |
-| IOS-T05 | Uygulama arka planda / force quit | Davranış ölçülür ve doğru belgelenir |
-| IOS-T06 | DeviceActivity bitiş | Ulaşılabilir cihazda kısıtlamalar geri kalkar |
-| IOS-T07 | Yeni uygulama / web alan adı | Politikaya göre sınırları belgeli |
-| IOS-T08 | Reboot / timezone / DST | Kayıtlı plan ve UI reconcile olur |
-| IOS-T09 | Erken çıkış ve taahhüt | Bekleme, onay, sonuç kaydı doğru |
-| IOS-T10 | Acil erişim / alarm | Temel sistem işlevleri etkilenmez |
-| IOS-T11 | Large Text / VoiceOver | Formlar ve butonlar erişilebilir |
-| IOS-T12 | TestFlight update | Data migration ve kritik akışlar geçer |
+CRUD ve doğrulama yaz; hata durumları, varsayılan değerler ve test için in-memory repository ekle. App Group gerekiyorsa yalnız gerekli veriyi paylaş.
 
-Her test `device model / iOS version / build / steps / expected / actual / pass|fail / evidence` ile kaydedilir. Hedef cihazlar henüz doğrulanmadı.
+### I04.3  Saat hesaplama
 
-## 5. iOS risk kayıtları
+Yerel saat, tekrar günleri, 00:00–08:00 ve 23:00–07:00 aralıkları için saf hesaplama fonksiyonları yaz. Başlangıç gününün geceye nasıl bağlandığını belirle.
 
-| Kod | Risk | Plan B / karar kapısı |
-|---|---|---|
-| IR-01 | Family Controls distribution entitlement verilmemesi | Talebi erken başlat, release engeli olarak kaydet; scope revizyonu |
-| IR-02 | Katı mod temel uygulama istisnalarını sağlayamaması | Yalnız kanıtlanan kapsamı tanıt; geniş kısıtlama vaadini çıkar |
-| IR-03 | DeviceActivity kesin anda çalışmaması | Saat garantisini daralt, cihaz kullanımında reconcile et |
-| IR-04 | Shield içinde özelleştirilmiş 60 saniyelik çıkış UI'si yapılamaması | Çıkışı uygulama içinden yönet; shield basit kalsın |
-| IR-05 | Test cihazı / Apple account yok | UI/domain geliştirilebilir; enforcement kabulü bloklu kalır |
-| IR-06 | Gizlilik/yanıltıcı store metni | App Review notlarını ve privacy dokümanını gözden geçir |
+### I04.4  Sınır durumları
 
-## 6. Her fazın GitHub kapanış standardı
+Eşit saat, çakışan rutin, DST ileri/geri, timezone değişimi, manuel saat değişimi ve yeniden başlatma beklentilerini belirle. Clock/Calendar bağımlılığını testte kontrol et.
 
-- [ ] İlgili issue açık ve acceptance criteria ekli.
-- [ ] Kısa ömürlü branch üzerinde değişiklik.
-- [ ] Kodun en azından bir kritik yöntemi geliştirici kendi sözleriyle açıklayabiliyor.
-- [ ] Test komutu, sonucu, cihaz sürümü / ekran kaydı PR'de.
-- [ ] Bug ve kısıtlar kayıtlı; alternatifler ADR'ye işlendi.
-- [ ] PR review kontrol listesi ve merge yapıldı.
-- [ ] `PROJECT_STATE.md`, `SESSION_LOG.md`, `LEARNING_LOG.md` güncel.
-- [ ] Sonraki faz/issue 'Ready' olarak işaretlendi.
+### I04.5  Plan editörü
 
-**İlk iOS görevi:** `IOS-001 — Xcode proje oluşturma ve ilk build`; fakat önce ayrı iOS reposu kurulacak, mevcut Codex tasarımı incelenecek; engelleme prototipi kapsamı ayrı doğrulanacak.
+Saat/gün seçici, validasyon, kaydetme, düzenleme ve silme akışlarını bağla. Uygulama yeniden açıldığında planın kaldığını doğrula.
 
-## 7. Tarihli resmî kaynaklar
+### Kabul kriteri / Definition of Done
 
-- https://developer.apple.com/documentation/familycontrols/requesting-the-family-controls-entitlement
-- https://developer.apple.com/documentation/familycontrols/authorizationcenter
-- https://developer.apple.com/documentation/familycontrols/familyactivitypicker
-- https://developer.apple.com/documentation/deviceactivity/deviceactivityschedule
-- https://developer.apple.com/documentation/deviceactivity/deviceactivitymonitor
-- https://developer.apple.com/documentation/deviceactivity/deviceactivitycenter
-- https://developer.apple.com/documentation/managedsettings/shieldsettings/activitycategorypolicy
-- https://developer.apple.com/documentation/managedsettingsui
+Kalıcılık ve plan hesaplama testleri; hatalı giriş engeli; tekrar açılışta veri korunur.
 
-*Son resmî kontrol: 26.11.2026. API ve App Store koşulları uygulama ve gönderim zamanında yeniden kontrol edilir.*
+### Mülakat hazırlığı
+
+Date ile DateComponents farkı? UserDefaults ne zaman uygun değildir? Migration neden gerekir?
+
+### GitHub kapanışı
+
+Test matrisi, veri modeli kararı ve PR. Ortak ana faz kapanış protokolü uygulanır.
+
+## I05 | İzinler ve gerçek zamanlı kısıtlama motoru
+
+Ön koşul: I01 go kararı, I04.
+
+Öğrenilecekler: DeviceActivity, ManagedSettings, lifecycle, state machine
+
+### I05.1  Platform adapter
+
+İzin, seçim ve shield işlemlerini protocol arkasına al. Test fake’i ve gerçek adapter oluştur; izin durumunu foreground dönüşünde yeniden kontrol et.
+
+### I05.2  Esnek Mod
+
+Seçilen uygulama tokenlarını güvenli yerel sakla; plan başında shield, sonunda temizleme uygula. Boş seçim ve izin reddini yönet.
+
+### I05.3  Katı Mod
+
+Yalnız I01’de kanıtlanan kategori/istisna kapsamını uygula. Kullanıcıya gerçek sınırları açıkla; acil erişim ve alarm için doğrulanmamış geniş engelleme yapma.
+
+### I05.4  Scheduler ve extension
+
+DeviceActivity schedule kaydetme, güncelleme, iptal ve monitor callback işlemlerini bağla. Extension ve app arasında minimum ortak veri, idempotent start/end ve çakışma yönetimi kur.
+
+### I05.5  Durum uzlaştırma
+
+Scheduled, Active, Completed, Interrupted, PermissionRevoked ve Unknown durumlarını modelle. Foreground, reboot ve geciken callback sonrası mevcut durumu yeniden değerlendir.
+
+### I05.6  Fiziksel cihaz testi
+
+Kısa oturum, ekran kapalı, app kapalı, izin iptali, zaman değişimi, plan silme ve erişim restorasyonunu test et. Başarısızlıkta güvenli geri açma yolunu doğrula.
+
+### Kabul kriteri / Definition of Done
+
+Her iki modun onaylı kapsamı gerçek cihazda çalışır; güvenli geri açma ve hata senaryoları kanıtlanır.
+
+### Mülakat hazırlığı
+
+Background execution neden garanti değildir? Idempotency nedir? App Group ne işe yarar?
+
+### GitHub kapanışı
+
+Enforcement PR, gerçek cihaz test kanıtları ve risk güncellemesi. Ortak ana faz kapanış protokolü uygulanır.
+
+## I06 | Onboarding ve günlük kullanıcı deneyimi
+
+Ön koşul: I02–I05.
+
+Öğrenilecekler: SwiftUI forms, navigation, localization, accessibility
+
+### I06.1  Onboarding ve izin ekranı
+
+İlk açılış, izin gerekçesi, izin reddi ve tekrar deneme akışlarını bağla; kullanıcıyı zorlamadan sistem ayarına yönlendir.
+
+### I06.2  Mod ve plan akışı
+
+Katı/Esnek farkını gerçek yeteneklerle anlat; picker ve plan editörünü bağla. Kaydetmeden önce özet göster.
+
+### I06.3  Home ve aktif oturum
+
+Bir sonraki plan, kalan süre ve aktif durumları göster. Timer yalnız görüntüleme için; gerçek engelleme scheduler üzerinden yürür. Hata ve bilinmeyen durumları görünür yap.
+
+### I06.4  Settings ve destek
+
+İzin durumu, rutin düzenleme, dil, gizlilik ve yardım; güvenli çıkış ve veri silme davranışını ekle.
+
+### I06.5  UI kalite kontrolü
+
+String Catalog, VoiceOver etiketleri, Dynamic Type, Reduce Motion, dark/light, küçük/büyük ekran ve klavye davranışını test et.
+
+### Kabul kriteri / Definition of Done
+
+Onboarding’den aktif oturuma ve ayarlara kadar gerçek verili akış; erişilebilirlik kontrolü.
+
+### Mülakat hazırlığı
+
+SwiftUI navigation state nasıl yönetilir? Timer neden scheduler değildir?
+
+### GitHub kapanışı
+
+Ekran görüntüleri, UI testleri ve PR. Ortak ana faz kapanış protokolü uygulanır.
+
+## I07 | Erken çıkış, geçmiş ve başarı serisi
+
+Ön koşul: I05–I06; ürün onayı.
+
+Öğrenilecekler: State machine, persistence, business rules
+
+### I07.1  Çıkış sözleşmesi
+
+Normal erken çıkış için önerilen 60 saniye ve bilinçli onayı kullanıcıyla kesinleştir. Acil çıkış gecikmesiz; sistem izin iptali engellenmez.
+
+### I07.2  Taahhüt akışı
+
+İptal edilebilir bekleme, foreground dönüşü ve tekrar tıklama davranışını tasarla. Süre hesabını test edilebilir yap; arka planda garanti iddiası yok.
+
+### I07.3  Oturum sonucu
+
+Completed, VoluntaryExit, Interrupted ve Unknown ayrımını uygula. Aynı oturum iki kez yazılmasın; belirsiz veya acil çıkışa otomatik ceza verme.
+
+### I07.4  History ve streak
+
+Geçmiş geceleri yerel göster; gönüllü erken çıkışın yalnız onaylı seri kuralını etkilemesini sağla. Geçmiş başarıları silme; uyku ölçtüğünü iddia etme.
+
+### I07.5  Kural testleri
+
+Gece yarısı, çift callback, iptal, izin iptali, acil çıkış, bilinmeyen sonuç ve seri sıfırlama testleri yaz.
+
+### Kabul kriteri / Definition of Done
+
+Onaylı çıkış akışı ve tutarlı geçmiş; acil erişim güvenli; seri testleri geçer.
+
+### Mülakat hazırlığı
+
+State machine neden faydalıdır? Race condition ve duplicate event nasıl yönetilir?
+
+### GitHub kapanışı
+
+Ürün karar kaydı, domain testleri ve PR. Ortak ana faz kapanış protokolü uygulanır.
+
+## I08 | Kalite, otomasyon ve performans
+
+Ön koşul: I00–I07.
+
+Öğrenilecekler: Swift Testing, XCTest/XCUITest, Instruments, CI
+
+### I08.1  Test stratejisi
+
+Test matrisiyle unit, integration, UI ve gerçek cihaz kapsamını eşleştir. Fake clock/repository/platform adapter kullan; başarısız testin nedenini açıkla.
+
+### I08.2  UI otomasyonu
+
+Onboarding, izin reddi mock’u, plan kaydetme, mod seçimi ve geçmiş akışlarını XCUITest ile çalıştır. Sistem izinlerini otomatik testle kanıtlanmış sayma.
+
+### I08.3  Gerçek cihaz regresyonu
+
+Farklı desteklenen OS ve ekranlarda izin, alarm, arama, erişim restorasyonu, reboot, timezone ve düşük pil senaryolarını dene. Cihaz yoksa NOT_RUN kaydet.
+
+### I08.4  Performans ve güvenlik
+
+Instruments ile Time Profiler, Allocations ve enerji davranışını incele; gereksiz timer ve task’ları azalt. Logger ile hassas token/veri sızdırmayan loglar oluştur.
+
+### I08.5  GitHub Actions
+
+macOS runner, Xcode sürümü ve simulator hedefini doğrula; build/test workflow ve sonuç artifact’ı ekle. Signing secret’larını public repo’ya koyma. CI maliyet/limitlerini kontrol et.
+
+### I08.6  Release gate
+
+Kritik güvenlik hatası, kalıcı shield, izin dışı veri, crash veya ciddi pil sorunu varsa yayını durdur. Açık bug’ları önceliklendir.
+
+### Kabul kriteri / Definition of Done
+
+Kritik testler PASS, CI kanıtı veya belgeli engel; release blocker yok.
+
+### Mülakat hazırlığı
+
+Unit ve UI test farkı? Memory leak nasıl bulunur? CI neden kullanılır?
+
+### GitHub kapanışı
+
+Actions, test artifacts, rulesets uygunluğu ve kalite PR’ı. Ortak ana faz kapanış protokolü uygulanır.
+
+## I09 | Dağıtım hazırlığı ve TestFlight
+
+Ön koşul: I08; dağıtım entitlement ve üyelik.
+
+Öğrenilecekler: Signing, Archive, App Store Connect, beta, privacy
+
+### I09.1  Hesap ve yetki kontrolü
+
+Apple Developer Program üyeliği, App ID, bundle ID, distribution entitlement ve extension provisioning doğrula. Onay yoksa BLOCKED; geçici bypass yok.
+
+### I09.2  Sürüm ve archive
+
+Marketing version/build number, Release configuration ve signing kontrolü; Xcode Archive ve Validate App. Gerçek archive sonucu kaydet.
+
+### I09.3  App Store Connect kaydı
+
+Uygulama adı uygunluğu, SKU, kategori, yaş derecelendirmesi, destek ve gizlilik URL’leri; gerekli sözleşme ve hesap ayarlarını kontrol et.
+
+### I09.4  Gizlilik ve metadata
+
+Gerçek veri akışına göre App Privacy cevapları, gerekli privacy manifest/required reason API denetimi, ikon, ekran görüntüsü, açıklama ve review notları hazırla. Sağlık tedavisi veya aşılamaz kilit iddiası yok.
+
+### I09.5  TestFlight
+
+Build yükle; internal test, gerekirse external beta review ve tester grubu. Feedback, crash ve izin/engelleme sorunlarını issue olarak takip et.
+
+### I09.6  Beta düzeltmeleri
+
+Tekrarlanabilir bug raporu, regresyon testi ve yeni build; kritik hata kalmadığını ve test sonuçlarını kaydet.
+
+### Kabul kriteri / Definition of Done
+
+Dağıtım yetkisi, doğrulanmış archive, TestFlight build ve beta kabul kriterleri.
+
+### Mülakat hazırlığı
+
+Development ve distribution signing farkı? Version/build number farkı?
+
+### GitHub kapanışı
+
+Beta milestone, sürüm notları ve PR; uygun tag/release. Ortak ana faz kapanış protokolü uygulanır.
+
+## I10 | App Store incelemesi ve canlı yayın
+
+Ön koşul: I09; beta kabulü.
+
+Öğrenilecekler: App Review, release management, monitoring
+
+### I10.1  Son mağaza kontrolü
+
+Güncel App Review Guidelines, SDK gereksinimi, privacy ve Screen Time dağıtım şartlarını resmî kaynaklardan yeniden doğrula. Metadata ile gerçek davranış eşleşsin.
+
+### I10.2  Review gönderimi
+
+Doğru build seç; reviewer için izin ve mod test adımlarını, sınırlamaları ve destek iletişimini yaz. Export compliance ve diğer gerekli beyanları gerçek duruma göre doldur.
+
+### I10.3  İnceleme sonucu
+
+Reddedilirse gerekçeyi kaydet, policy ile karşılaştır, kapsam veya kod düzeltmesini test et ve yeniden gönder. Onay beklerken yayınlandı deme.
+
+### I10.4  Canlıya alma
+
+Kullanıcı onayıyla release seçeneğini uygula; mağaza sayfasının erişilebilirliğini ve indirilen sürümü doğrula. İlk kurulum ve kritik akışı tekrar test et.
+
+### I10.5  Yayın sonrası bakım
+
+Crash/feedback takibi, bug triage, hotfix branch, sürüm notu ve yeni testler. App Store sürüm geri alma garantisi yok; düzeltme sürümü planla.
+
+### I10.6  Portföy ve mülakat
+
+README’ye mimari diyagram, ekranlar, test ve teknik kararlar ekle; hassas veri yok. Projeyi problem–karar–uygulama–kanıt şeklinde 2 dakikada anlatmayı çalış.
+
+### Kabul kriteri / Definition of Done
+
+App Store’da erişilebilir gerçek sürüm ve yayın sonrası smoke test; bakım planı.
+
+### Mülakat hazırlığı
+
+Review reddi nasıl yönetilir? Hotfix ve regression test nedir? Projenin en zor teknik kararı neydi?
+
+### GitHub kapanışı
+
+v1.0.0 tag, GitHub Release, release notes ve bakım backlog’u. Ortak ana faz kapanış protokolü uygulanır.
+
+## Yeni sohbet devir paketi
+
+Her oturum sonunda yerel docs/PROJECT_STATE.md güncellenir. Ana faz bitene kadar uzak repo geride kalabilir; yeni sohbet yalnız GitHub’a bakarak yerel ilerlemeyi yok saymamalıdır.
+
+### Zorunlu durum alanları
+
+Tarih; repo; aktif ana/alt faz; durum; tamamlanan alt fazlar ve kanıt; sıradaki tek görev; branch; issue; son yerel ve uzak SHA; git status; değişen dosyalar; test cihazı/OS ve sonuç; bloker; tasarım/karar sürümü.
+
+### Dosya düzeni
+
+WORKING_AGREEMENT.md: onaylı kurallar. ROADMAP.md: bu plan. PROJECT_STATE.md: güncel durum. SESSION_LOG.md: tarihli oturumlar. DECISIONS.md: karar ve alternatifler. LEARNING_LOG.md: kavram ve mülakat. TEST_MATRIX.md: test kanıtları. NEW_CHAT_HANDOFF.md: açılış metni.
+
+### Yeni sohbete kopyalanacak metin
+
+Night Focus iOS projesine devam ediyoruz. Onaylı çalışma kuralları v2.0 ve iOS roadmap v2.0 geçerli. Önce paylaştığım güncel PROJECT_STATE, son SESSION_LOG ve git status çıktısını oku. GitHub ile yerel durumu karşılaştır; tamamlanan işi tekrar yaptırma. Aktif alt fazı ve sıradaki tek görevi söyle. Öğretici şekilde küçük adımlarla ilerle; kodun nedenini, dosya yolunu ve testini açıkla. Yalnız ana faz sonunda push/PR yap.
+
+### Kanıt ve kaynak kontrolü
+
+Apple belgeleri: developer.apple.com/documentation/familycontrols ; /managedsettings ; /deviceactivity ; /swiftui ; /xcode ; developer.apple.com/app-store/review/guidelines/ ; developer.apple.com/help/app-store-connect/ . API ve mağaza koşulları ilgili fazda güncel olarak doğrulanacaktır. Bu plan güncel politika onayı veya entitlement garantisi değildir.
+
+Repo: https://github.com/yigityvz/night-focus-ios

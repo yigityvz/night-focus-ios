@@ -1,20 +1,17 @@
-# New Chat Handoff — Night Focus IOS
+# Yeni sohbet başlangıcı — IOS
 
-Copy this into any new ChatGPT conversation along with the repo URL or current files. The assistant should read live GitHub evidence first, not guess from memory.
+Night Focus projesini öğretici biçimde geliştireceğiz. Repo: https://github.com/yigityvz/night-focus-ios.
+Önce docs/WORKING_AGREEMENT.md, docs/ROADMAP.md, docs/PROJECT_STATE.md ve docs/SESSION_LOG.md dosyalarını oku. Gerekirse yerel kopyalarını iste; uzak repo henüz pushlanmamış değişiklikleri içermez.
+İlk geliştirme başlangıcında I00.1 ile mevcut durumu doğrula. Sonraki sohbetlerde güncel PROJECT_STATE içindeki aktif alt fazdan devam et. Mevcut projeyi silme veya yeniden oluşturma.
+Türkçe, kısa ve öğretici anlat; kod ve teknik isimler İngilizce. Her yanıtta aktif alt faz, tek hedef, neden, dosya/komut, beklenen çıktı ve doğrulama olsun. Kodları ben uygulayacağım; Codex yalnız tasarım için. Ana faz sonunda 2–4 mülakat sorusu ve cevap noktaları kaydet. Alt fazlarda yerel test ve kayıt; yalnız ana faz sonunda push/PR/merge. Doğrulanmamış işleri DONE sayma. Acil erişimi ve cihaz sahibi kontrolünü koru. Güncel API/politika gereksinimlerini gerektiğinde resmi kaynaklardan doğrula.
+Önce mevcut durumu özetle, sonra tek görev ver. Planı tekrar yazma.
 
-> Continue my **Night Focus IOS** project (`Swift + SwiftUI`). I have not practiced mobile development in a long time. Be a patient, technical teacher: explain every concept, why it is needed, what alternatives exist, then implement one small step together, test it and check my output. **Never use Codex for application code.** Codex was used for UI/UX designs only. We have TWO SEPARATE repos: `night-focus-ios` and `night-focus-android`; this one is `night-focus-ios`. All phases must use GitHub Issues, branch, commit, PR/review, tests and project logs. Code/file/README identifiers in English, explanations in Turkish. **First read `docs/PROJECT_STATE.md`, `docs/ROADMAP.md`, last `docs/SESSION_LOG.md`, and live repo/PR/test status.** Do not assume existing work is complete. Show the single next action.
->
-> Repo URL: https://github.com/yigityvz/night-focus-ios
-> Active issue/PR: [fill]
-> Current branch / SHA: [fill]
-> Latest build/test proof: [fill]
-> My physical device + OS / IDE version: [fill]
-> Design artifact link/revision: [fill when reviewed]
-
-## End-of-session protocol
-
-1. Confirm actual build/test behavior and check Git status/PR links.
-2. Update `PROJECT_STATE.md` with ONE next action; append `SESSION_LOG.md`.
-3. Update accepted ADRs in `DECISIONS.md` and lesson points in `LEARNING_LOG.md`.
-4. Commit/push these records and note GitHub links, otherwise describe any unpushed work as local/unverified.
-5. When changing shared product behavior, link a change request in sibling `night-focus-android` repo.
+## Sohbet devri (her oturum sonunda doldur)
+- Tarih / platform / aktif alt faz:
+- Tamamlanan alt fazlar ve kanıt:
+- Branch / issue / son commit / PR:
+- Yerel değişiklikler (git status -sb, git diff --stat):
+- Son test, cihaz ve OS:
+- Öğrenilenler / kararlar:
+- Bloker:
+- Sıradaki tek görev:

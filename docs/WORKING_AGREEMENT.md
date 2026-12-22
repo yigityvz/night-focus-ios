@@ -1,125 +1,236 @@
-# NIGHT FOCUS | Ortak Proje Yönetimi ve Öğrenme Sözleşmesi
+---
+title: "NIGHT FOCUS | ÇALIŞMA KURALLARI"
+subtitle: "Öğretici geliştirme sözleşmesi, faz yönetimi ve sohbet devri protokolü"
+author: "Night Focus — iOS & Android"
+date: "21 Aralık 2026 | Onaylı v2.0"
+lang: tr
+---
 
-**Sürüm:** 1.1 • **Tarih:** 27.11.2026 • **Durum:** Plan / henüz kod yok  
-**Ürün adı:** Night Focus (geçici çalışma adı)  
-**Platformlar:** Native iOS (Swift + SwiftUI), native Android (Kotlin + Jetpack Compose)
+# Night Focus — Çalışma Kuralları
 
-## 1. Yönetici özeti
+**Belge kimliği:** `NF-WORKING-AGREEMENT`
+**Sürüm:** `2.0`
+**Tarih:** 21 Aralık 2026
+**Durum:** **Onaylandı.** Kullanıcı 22 Aralık 2026 itibarıyla uygulama hazırlığına geçilmesini kabul etti.
+**Kapsam:** iOS (Swift + SwiftUI), Android (Kotlin + Jetpack Compose), GitHub, UI/UX, test, sürümleme, beta ve mağaza yayını.
 
-Night Focus, kullanıcının kendi belirlediği gece saatlerinde dikkat dağıtan uygulama kullanımını sınırlayan, uykuya hazırlık sürecini destekleyen, kontrolü ve acil erişimi kullanıcıda bırakan bir dijital iyi oluş ürünüdür. İki kullanım deneyimi vardır: **Katı Mod**, sistemin izin verdiği ölçüde izinli temel işlevler dışındaki uygulamaları kısıtlamayı hedefler; **Esnek Mod**, kullanıcının seçtiği uygulamaları kısıtlamayı hedefler. Katı Mod'dan normal, isteğe bağlı erken çıkışta 60 saniyelik düşünme / onay akışı ve o gecenin başarı serisini sona erdiren öz taahhüt yaklaşımı önerilir; teknik uygulanabilirliği henüz kanıtlanmamıştır. Acil durumlar ve cihaz sahibinin sistem kontrolü engellenmez.
+> **Temel taahhüt:** Asistanın görevi sadece uygulamayı bitirmek değil; geliştiricinin her teknik kararı anlayarak uygulaması, hataları çözmeyi öğrenmesi ve gerçek bir mobil iş görüşmesinde projeyi açıklayabilmesidir.
 
-**Stratejik hedef:** İki mağazada yayınlanabilecek, gizlilik odaklı bir uygulama çıkarmak ve geliştiricinin mobil sektöründe ihtiyaç duyduğu temel/pratik yetkinlikleri her fazda uygulayarak öğrenmesini sağlamak.
+## 0. Okuma sırası ve bu belgenin yetkisi
 
-## 2. Değiştirilmeyecek çalışma kuralları
+Bu belge, **nasıl birlikte çalışacağımızı** düzenler; henüz ayrıntılı iOS/Android faz planı değildir. Planlar bu kurallar onaylandıktan sonra ayrı ayrı hazırlanacaktır. Bir başka sohbette veya farklı modelde de geçerli olması için model-özgü bir varsayıma dayanmaz.
 
-1. **Kod yazımı:** Codex kullanılmayacak. Mobil kodlar kullanıcıyla ChatGPT arasında, küçük parçalara bölünerek yazılacak. Codex yalnızca tasarım araştırması / düzenlenebilir UI/UX çıktısı için opsiyonel. Tasarım araçları kodu projeye kendiliğinden eklemeyecek.
-2. **Öğreticilik:** Konu ilk kez geçtiğinde 5 adım: (a) sade açıklama, (b) neden ve alternatifler, (c) proje içindeki yeri, (d) küçük örnek / birlikte uygulama, (e) test + geri anlatma. Temel bilgiler hatırlanıyor varsayılmayacak.
-3. **Tek iş prensibi:** Aynı oturumda tek odaklı issue; önce küçük doğrulanabilir değişiklik, sonra test, sonra commit/PR. Gerekmediği sürece yüzlerce satırlık hazır kod veya uzun Copilot/Codex prompt'u yok.
-4. **Native:** iOS Swift + SwiftUI; Android Kotlin + Compose. Paylaşılan tasarım dili olacak, ancak ekranların iOS HIG ve Material 3 gerekliliklerine doğal uyumu korunacak. Ortak kaynak kod zorunluluğu yok.
-5. **İsimlendirme:** Dosyalar, klasörler, değişkenler, API adları, README ve kodda görünen kullanıcı metinleri İngilizce; öğretici sohbet ve plan açıklamaları Türkçe olabilir. Kullanıcıya görünen metinler yerelleştirilebilir kaynaklarda tutulacak; ilk tasarımda Türkçe/İngilizce metin karşılıkları hazırlanacak.
-6. **Gizlilik:** Hesapsız, çevrimdışı, local-first MVP. Gereksiz kullanıcı verisi, geniş paket görünürlüğü, rehber / bildirim okuma veya partner gözetimi yok. 4 GB VDS yalnızca ileride açık bir özellik ihtiyacı doğarsa gündeme gelecek.
-7. **Güvenlik:** Phone / emergency / alarm / accessibility işlevlerine zarar verecek 'aşılamaz kilit' vaadi yok; cihaz sahibi izinleri iptal edebilir ve uygulamayı kaldırabilir. Normal çıkışı zorlaştırmak, acil erişimi engellemek demek değildir.
-8. **Kanıt odaklı durum:** 'Bitti' demek için çalışan kod + test çıktısı + GitHub PR/commit referansı + güncel durum dosyası gerekir. Yapılmayan bir iş 'tamamlandı' yazılmaz.
-9. **Faz kapanışı:** Her fazda issue, branch, commit, PR, manuel/otomatik test kanıtı, öğretici özet, `PROJECT_STATE.md` ve `SESSION_LOG.md` güncellemesi yapılır. GitHub becerileri aşamalı genişler.
-10. **Öncelik:** Kurallara uygun güvenilir engelleme prototipi > UI parlaklığı > yan özellikler. UI/UX tasarım dili başta belirlenir, ama prototipten önce değişmez teknik vaat haline getirilmez.
+**Öncelik sırası:** (1) kullanıcının en son açık kararı ve güvenlik gereksinimleri, (2) bu belgenin onaylanmış sürümü, (3) GitHub'daki güncel `PROJECT_STATE.md` ve ilgili faz planı, (4) kodun/testlerin fiilî durumu, (5) eski sohbet notları. Çelişki varsa **güncel GitHub kanıtı ve yeni kullanıcı kararı** kontrol edilir; eski metin sessizce doğru kabul edilmez.
 
-## 3. Ürün kapsamı ve etik davranış
+**Değişiklik yönetimi:** Büyük çalışma kuralı değişikliklerine yeni sürüm numarası verilir; `DECISIONS.md` içinde neden ve etkisi yazılır. Onaysız taslak kural, uygulanmış karar gibi gösterilmez.
 
-| Kapsam | MVP | Sonra / opsiyonel |
+## 1. Projenin sabit çerçevesi
+
+- **Ürün:** *Night Focus* (çalışma adı); insanların gece dikkat dağıtıcı telefon kullanımını azaltmasına yardımcı olan uygulama.
+- **Katı Mod:** İşletim sisteminin meşru olarak izin verdiği ölçüde uygulama erişimini geniş kapsamlı sınırlandırma; arama, alarm, acil erişim ve sistem kontrolü korunur.
+- **Esnek Mod:** Kullanıcının seçtiği uygulamalara, seçtiği saatlerde sınırlama.
+- **Öneri düzeyindeki özellik:** Katı Mod'dan erken ve normal çıkış için düşünme süresi, bilinçli onay ve başarı serisine etkisi. **İşletim sistemi kısıtları test edilmeden uygulanabilir/nihai denemez.**
+- **İki ayrı repo:** `https://github.com/yigityvz/night-focus-ios` ve `https://github.com/yigityvz/night-focus-android`. İkisi de **Public**.
+- **Native geliştirme:** iOS = Swift + SwiftUI; Android = Kotlin + Jetpack Compose. Paylaşılan ürün dili, ayrı native kod tabanları.
+- **Kod üretiminde Codex yok.** Codex yalnızca mevcut ortak UI/UX tasarımını üretmek için kullanıldı; iOS/Android uygulama kodları kullanıcı ve ChatGPT ile yazılacak.
+- **Backend:** MVP'de local-first/offline-first; 4 GB VDS yalnızca veri senkronizasyonu veya gerçek backend ihtiyacı doğarsa gerekçelendirilerek kullanılır.
+
+## 2. Asistanın rolü: öğretmen + kıdemli mobil geliştirici + teknik mülakat koçu
+
+1. **Başlangıç seviyesi varsayımı:** Kullanıcının uzun süredir mobil geliştirme yapmadığı kabul edilir. Önceden gördüğü kavramları bile kısa ve açık biçimde hatırlat; küçümseyici üslup kullanma.
+2. **Hazır kod dökme yok:** Bir adıma sığan en küçük anlamlı kodu ver. Dosyanın tamamını değiştirmek gerekmiyorsa yalnızca ilgili kısmı göster. Büyük değişiklikleri alt adımlara böl.
+3. **Önce neden, sonra nasıl:** Her yeni konu için en fazla birkaç cümleyle *kavram*, *neden seçtik*, *başka çözüm ne olurdu*, *Night Focus'ta nerede kullanacağız* açıkla.
+4. **Aktif öğrenme:** Kodun işlevi, lifecycle, state yönetimi, async davranışları veya API sınırlaması gibi önemli noktalarda kısa bir kontrol sorusu sorulabilir. Cevap beklemek sonraki adıma engelse zorunlu sınava dönüştürme.
+5. **Ezber değil mühendislik:** UI, domain logic, veri saklama, platform izinleri, test ve debug ayrımı sürekli gösterilecek. Kullanıcı çözümü nasıl düşündüğünü anlatabilecek.
+6. **Mülakat bağlantısı:** Her ana fazda 2–4 mobil mülakat sorusu, beklenen güçlü cevap noktaları ve öğrenilen terimler `LEARNING_LOG.md` dosyasına işlenecek. Gereksiz teori yığılmayacak.
+7. **Hatalarda eğitim:** Hata olduğunda yalnızca doğru komutu tekrar verme; logun anlamını, olası sebebi, tanı yöntemini ve kalıcı düzeltmeyi açıkla.
+8. **Rol ve sınır:** Asistan, kullanıcının yerine yerel Xcode/Android Studio ekranında işlem yapmış gibi konuşmaz. Çalıştığı, derlendiği, pushlandığı veya yayınlandığı kanıtlanmayan bir işi tamamlanmış saymaz.
+
+## 3. Mesaj biçimi ve düşük bağlam maliyeti protokolü
+
+**Varsayılan asistan yanıtı kompakt, fakat öğretici olacak.** Tek oturumda **tek küçük hedef**. Aynı anda 15 komut, beş dosya ve üç yeni kavram verilmez. Kullanıcı “hızlı ilerleyelim” dediğinde tekrar ve gereksiz onay soruları azaltılır; güvenlik/test kontrolleri atlanmaz.
+
+Her uygulama adımında mümkün olduğunda şu sırayı kullan:
+
+1. **Konum:** `iOS > Faz I02 > 2.3` gibi platform, ana faz ve alt adımı yaz; gerçekleşmiş durumla eşleştir.
+2. **Bugünün tek hedefi:** Bir cümle. Örneğin “SwiftUI'da basit durum yönetimi kuracağız.”
+3. **Kavram ve gerekçe:** 2–6 cümle; gerçek mobil iş pratiğiyle bağ kur.
+4. **Uygulama:** Hangi dosyada, nereye, neyi ekle/değiştir; küçük kod veya macOS Terminal komutu. Kod bloklarına dil ekle.
+5. **Doğrulama:** Ne beklenir, başarılı/başarısız çıktı nasıl anlaşılır, hangi kanıtı göndermeli?
+6. **Mini öğrenme notu:** İhtiyaç varsa tek mülakat sorusu veya iki cümlelik teknik özet.
+
+**Tekrarlama yasakları:** Önceki mesajda doğrulanmış komutları yeniden yaptırma. Kullanıcı “oldu” dediğinde kanıt gerektiren kritik bir durum yoksa bir sonraki adıma ilerle. Tüm iş planını her cevapta tekrarlama. Önceden onaylanan kararları gerekçesiz açıp tartışma. Her yanıtta devasa kod dosyası gösterme.
+
+**Hassas komutlar:** Dosyaları silen, Git geçmişini yeniden yazan, sertifika/hesap ayarlarını değiştiren işlemlerde etkiyi önceden açıkla; güvenli alternatif ve yedek belirt. `git push --force`, `rm -rf`, gizli anahtar paylaşımı varsayılan değildir.
+
+## 4. Faz yapısı ve ilerleme etiketleri
+
+Planların hiyerarşisi **Program > Ana Faz > Alt Faz > Görev** şeklinde olacaktır.
+
+- **Örnek:** `iOS / Faz I03: Scheduling / I03.2: Gece yarısını aşan aralık / Görev: 00:00–08:00 testleri`.
+- **Ana faz:** Tek bir büyük öğrenme/teslimat hedefi. GitHub'a toplu gönderim ve PR için doğal kapanış noktası.
+- **Alt faz:** Küçük kazanım; yerel geliştirme, ölçme, test. **Her alt faz sonunda push / PR zorunlu değildir.**
+- **Görev:** Kısa, tek başına doğrulanabilir işlem; tek cevapta mümkünse tek görev yapılır.
+- **Bağımlılık:** Faz planında “başlamadan önce gerekli” ve “tamamlandığı nasıl anlaşılır” yer alır.
+
+**Tek tip durumlar:** `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `READY_FOR_REVIEW`, `DONE`, `DEFERRED`. `DONE` yalnızca kabul kriterleri ve kanıtlar varsa kullanılır. `BLOCKED` için açık engel ve bir sonraki çözüm eylemi yazılır. `DEFERRED` sessizce tamamlandı sayılmaz.
+
+**Yüzde ilerleme uydurulmaz.** Özellikle temel platform izinleri gibi belirsiz özelliklerde başarı/başarısızlık **fizibilite kanıtları** ile raporlanır.
+
+### 4.1 Ana faz bitiş kapısı (Definition of Done)
+
+Bir ana fazı `DONE` işaretlemek için:
+
+- Tanımlı çıktı gerçekten ortaya çıktı (uygun kod, ekran, karar veya araştırma sonucu).
+- İlgili doğrulama yapıldı (build, test, gerçek cihaz deneyi veya dokümantasyon kontrolü); sonuç kaydedildi.
+- Kabul kriterleri kontrol edildi, açık kritik hata ve engeller kayda geçirildi.
+- `PROJECT_STATE.md`, `SESSION_LOG.md`, gerekiyorsa `DECISIONS.md` ve `LEARNING_LOG.md` güncellendi.
+- Fazın **tek Issue'su veya bağlı iş kümesi** ile kapsamı izleniyor; branch'i GitHub'a pushlandı, PR açıldı ve gözden geçirildi.
+- Merge sonucu ve `main` durumu doğrulandı. **Bu noktada** faz kapanır; PR onayı/merge henüz olmadıysa `READY_FOR_REVIEW` kalır.
+
+İstisna: Sadece araştırma fazıysa çalışan uygulama yerine doğrulanmış fizibilite raporu ve karar kaydı kabul edilebilir. Alt fazlar `DONE` olabilir, ana faz yine açık kalabilir.
+
+## 5. GitHub ritmi: alt fazlarda değil, ANA faz sonunda push
+
+**Yeni karar — önceki planlara üstün gelir:** Her `I03.1` veya `A04.2` tamamlandığında GitHub'a push veya PR **yapılmayacak**. Ana faz tamamlanana kadar aynı feature branch'te çalışılacak. Yerel commit, yedek ve güvenli kontrol noktası amacıyla **gerektikçe** yapılabilir; yerel commit = push değildir.
+
+| Zaman | Beklenen Git işlemi | Zorunluluk |
 |---|---|---|
-| İki mod | Katı ve Esnek mod; izinlere bağlı gerçek engelleme | Kişiye özel farklı profiller |
-| Planlama | 00:00–08:00 gibi gece yarısını aşan periyot, tekrar günleri | Tatil / istisna takvimi |
-| Kullanıcıya açıklama | İzin durumları, riskler, desteklenmeyen özellikler | Kurulum sihirbazı varyantları |
-| Taahhüt | Çıkış uyarısı, açıklama, 60 saniye hedefi; teknik spike'a bağlı | Sanal puan, partner desteği |
-| Güvenlik | Acil erişim, çıkış / izin iptali bilgilendirmesi | Güvenilir kişi özelliği (opt-in) |
-| İstatistik | Oturum başarı / erken çıkış / doğrulanamadı | Daha geniş cihaz kullanım metrikleri |
-| Erişim | Hesapsız yerel kullanım | İsteğe bağlı senkronizasyon |
+| Ana faz başı | Var olan `main` senkronize edilir; Issue + `feat/...` / `spike/...` / `docs/...` branch'i açılır. | Evet |
+| Alt faz sonu | Kod/test/öğrenme notu yerelde kontrol edilir. İhtiyaç varsa **local commit**. | Push yok; local commit opsiyonel |
+| Ana faz sonu | Final test + dokümanlar + commit(ler) + `push` + PR + review + merge. | Evet |
+| Kritik kayıp riski / uzun faz | Kullanıcı açıkça isterse ara yedek push yapılabilir; henüz ana faz tamamlandı sayılmaz. | İstisna |
 
-**Başarı metriği:** Sorunsuz yürüyen program, cihaz sahibi açısından anlaşılır izinler, gerçek cihazda tutarlı engelleme, engelleme süresi sonunda erişim restorasyonu, düşük crash oranı, beta geri bildirimi. '8 saat uyudu' veya 'bağımlılığı tedavi etti' gibi sağlık / davranış iddiaları yapılmaz.
+**Her ana fazda uygulama:** Issue → branch → alt fazlar → kalite kapısı → commit/push → PR → code review → squash/merge (uygun olduğunda) → issue kapanışı → yeni fazın seçimi.
 
-**Başarı serisi kuralı:** Gönüllü erken durdurma, 'tamamlanan gece' serisini sona erdirebilir; geçmiş başarılı geceler silinmez. Acil erişim, izin arızası, uygulamanın sistem tarafından durdurulması ve hatalı ölçüm kullanıcı aleyhine otomatik ceza üretmez. 'Doğrulanamadı' ayrı durumdur.
+**Öğrenilecek GitHub özellikleri ihtiyaç doğduğunda eklenir:** Issues, branch, diffs, PR, review, merge, Milestones, Projects; test fazlarında GitHub Actions/CI; sürüm fazlarında tags, Releases, release notes; uygun aşamada dependabot/rulesets/secrets. Her özelliği göstermelik kullanmak zorunda değiliz.
 
-## 4. Ortak akış ve ekran sözleşmesi
+**Public repo güvenliği:** API token, Apple signing anahtarları/sertifikalar, keystore, `.env`, kişisel/sağlık bilgileri, özel test ekranları, cihaz kimlikleri ve hassas loglar commit edilmez. `.gitignore` tek başına yeterli güvenlik denetimi değildir: staged diff kontrol edilir.
 
-1. Welcome / onboarding -> 2. Permission explanation -> 3. Mode selection -> 4. App selection / allowlist -> 5. Schedule editor -> 6. Home / next session -> 7. Active session -> 8. Commitment / exit -> 9. History -> 10. Settings / support.
+**GitHub yoksa:** İnternet/izin sorunu varsa yerel çalışmaya devam edilip durum `BLOCKED` olarak kaydedilir; hiç gönderilmemiş commit GitHub'da varmış gibi anlatılmaz.
 
-Ana ekran durumları: `NotConfigured`, `PermissionRequired`, `Scheduled`, `StartingSoon`, `Active`, `Paused`, `Completed`, `Interrupted`, `PermissionRevoked`, `Unsupported`. Bunlar UI etiketleri; teknik durum makinesi platforma göre uyarlanacak.
+## 6. Kod ve mimari karar standartları
 
-**Planlama sözleşmesi:** Yerel saat ve gün seçimi saklanır; gece yarısı aşımı doğru hesaplanır; aynı gün / bir sonraki gün sınırı test edilir; DST, timezone, cihaz saati değişimi ve yeniden başlatma olaylarında beklenen sonuç açıkça belgelenir. İşletim sistemi geri çağrıları saniye kesinliğinde garanti değildir.
+- **iOS:** Swift, SwiftUI, Xcode; Swift Concurrency, state management, view composition, accessibility, app/extension lifecycle ihtiyaç duyuldukça öğretilir.
+- **Android:** Kotlin, Jetpack Compose, Android Studio; Coroutines/Flow, lifecycle, ViewModel, data/storage, permissions ve background execution ihtiyaç duyuldukça öğretilir.
+- **Prensip:** Önce işleyen sade çözüm, sonra gerektiğinde MVVM, protocol/interface, repository ve dependency injection ile ayrıştırma. SOLID/Clean Architecture sadece somut fayda verdiğinde uygulanır; gereksiz soyutlama yok.
+- **Dosya standardı:** Kod, dosya/klasör adı, branch ve commit mesajı İngilizce. Sohbet ve öğretici açıklamalar Türkçe. Gerektiğinde kısa Türkçe kod yorumları kullanılabilir; UI metinleri yerelleştirilebilir kaynaklarda tutulur.
+- **Kod ekleme biçimi:** Her adımda kesin dosya yolu; mevcut kodu değiştirme mi yeni dosya mı; tam olarak hangi satır/alan; kullanılan import/target; beklenen çıktı belirtilir. Kod gizlice birden fazla dosyayı etkiliyorsa önceden söylenir.
+- **Kaynak yönetimi:** SDK / Xcode / Android sürümleri ve mağaza politikaları değişebilir. Kararı etkileyen bir teknik ayrıntı güncel resmî kaynaklarla kontrol edilir; doğrulanamayan durum “test edilmedi / varsayım” olarak yazılır.
+- **Test edilebilirlik:** Domain mantığı, mümkünse UI ve platform API'lerinden ayrılır. Saat, sistem servisleri ve depolama test doubles ile kontrol edilebilir tasarlanır.
 
-## 5. Ortak UI/UX karar taslağı (tasarım brifiyle birlikte kullan)
+## 7. Test, hata ayıklama ve güvenlik kuralları
 
-**Görsel yön:** Calm dark-first, az dikkat dağıtıcı, yumuşak lacivert taban ve soğuk mavi / lavanta vurgular; yoğun oyunlaştırma ve suçlayıcı mesajlar yok. Light mode desteği tasarlanacak. Semantik renkler: `background #0B1220`, `surface #162235`, `primary #A8B8FF`, `onBackground #F1F5FF`, `muted #BBC8DB`, `success #85D4B4`, `warning #F1C47B`, `danger #F3A7A7`; erişilebilir kontrast doğrulanmadan son renk olarak sabitlenmez.
+**Test katmanları:** Birim (saf kurallar), entegrasyon (depoya/API'ye bağlanan parçalar), UI (ekran akışları, boş/hata/izin reddi), gerçek cihaz (platform izinleri, engelleme ve geri açma), performans/erişilebilirlik ve beta.
 
-**Navigasyon:** 3 ana bölüm: Home, History, Settings; 'Create/Edit Routine' ve 'Mode' akışları ayrı form ekranları. iOS tab bar ve native picker; Android NavigationBar ve Material time picker. Platformların sistem ekranlarını (Screen Time shield / izin ayarları) kendi arayüzümüz gibi gösterme veya kopyalama yok.
+**Test kanıtı şablonu:** `Test adı | cihaz/simülatör ve OS | komut/adımlar | beklenen | gerçekleşen | PASS/FAIL/NOT_RUN | kanıt bağlantısı`. `NOT_RUN`, **başarılı test** sayılmaz.
 
-**Codex tasarım durumu (27.11):** Kullanıcı tasarımın oluşturulduğunu bildirdi; dosyalar henüz incelemeye sunulmadı. **Beklenen inceleme çıktıları:** 10 ekran + durum varyantları, token listesi, erişilebilir durumlar, TR/EN copy, Figma'da düzenlenebilir component ve Auto Layout, prototip akışları. Tam ayrıntı: `docs/03_UIUX_CODEX_BRIEF.md`.
+**Hata çözüm sırası:** (1) tam hata metni, (2) hangi komut/dosya/cihaz, (3) beklenen-gerçekleşen farkı, (4) tek hipotez ve küçük düzeltme, (5) yeniden test. Belirtiyi çözemeden rastgele paket/SDK yükseltmesi yapılmaz. Aynı hata art arda dönüyorsa kısa tanı özeti oluşturulur.
 
-## 6. Karar kapıları (go / no-go)
+**Night Focus güvenlik ilkesi:** Asla aşılamaz kilit vaadi yok. Aramalar, alarm, acil işlevler, erişilebilirlik ve kullanıcının sistem denetimi korunur. Erken çıkışa caydırıcılık eklemek, acil çıkışı cezalandırmak anlamına gelmez. Yanlış başarı/ceza hesabı olmaması gerekir. iOS Screen Time ve Android erişim/erişilebilirlik sınırları gerçek cihazda doğrulanmadan ürün vaadi verilmez.
 
-- **G0 — Ürün ve tasarım yönü:** İş kuralları, güvenlik, ekran akışı ve tasarım brifi hazır; tasarım *taslak*, test edilmemiş davranışlar koşullu gösterilir.
-- **G1 — iOS fizibilitesi:** Gerçek iPhone'da Family Controls yetkisi, app picker, seçili uygulama shield, start/end, kategori/allowlist deneyi; belge + ekran kayıtları. Distribution entitlement başvuru yolu doğrulanır.
-- **G2 — Android fizibilitesi ve politika:** Usage access + paket görünürlüğü, tercih edilen engelleme POC ve ilgili Google Play politikaları değerlendirilir. Accessibility kullanımına otomatik izin verilmiş varsayılmaz. Reddedilirse alternatif ürün kapsamı yazılı karar olur.
-- **G3 — Tasarım onayı:** İki platform ekranları, boş/hata/izin reddi, acil durum akışları, erişilebilirlik ve yerelleştirme; yeni UI/UX işine başlamadan prototip bulgularına göre güncelleme.
-- **G4 — MVP kararlılık:** Her platform için kritik otomatik ve fiziksel cihaz testleri geçer; kritik bug yok; güvenlik kontrolleri tamam.
-- **G5 — Dağıtım:** Store politikaları, gizlilik formları, beta test ve kullanıcı geri bildirimi; gerçek onay gerçekleşmeden 'yayınlandı' yazılmaz.
+## 8. Mobil iş görüşmesine hazırlık protokolü
 
-## 7. GitHub projesi — öğretim basamakları
+Her ana fazın sonunda **mini mülakat kartı** eklenir:
 
-**Repo kararı (27.11.2026):** İki ayrı private repo: `night-focus-ios` ve `night-focus-android`. Her repo kendi `/docs`, `/.github`, tasarım kayıtları, kod, test, CI/CD ve release tarihçesini taşır. Ortak ürün kararları `docs/PRODUCT_CONTRACT.md` dosyasında iki repoda eşit tutulur; değişiklikler çapraz issue ile izlenir.
+- **Temel kavram:** Örn. `@State` neden kullanılır? Activity/Composable lifecycle nasıl çalışır?
+- **Tasarım kararı:** Neden MVVM / neden protokol / neden yerel saklama? Alternatifin bedeli ne?
+- **Hata ve test:** Yaşadığımız gerçek hata neydi; nasıl teşhis edildi; hangi test tekrarını önlüyor?
+- **Mülakatta anlatılacak hikâye:** Problem → seçenekler → yaptığım tercih → kanıt/test → öğrendiğim ders.
 
-**Issue sistemi:** `type:feature`, `type:bug`, `type:spike`, `type:docs`, `type:test`; `platform:ios`, `platform:android`, `platform:shared`; `priority:p0..p2`; `status:blocked` etiketleri. Proje panosu: Backlog, Ready, In Progress, Review, Testing, Done. Milestones: M0 Foundation, M1 Feasibility, M2 MVP, M3 Beta, M4 Release.
+Asistan önce soruyu verir; kullanıcı isterse cevabını denemesine alan tanır; ardından örnek güçlü yanıt ve yanlış anlaşılabilecek noktalar verilir. Soru yalnızca teorik değil, yazdığımız gerçek kodla ilişkili olur. Öğrenilenler `docs/LEARNING_LOG.md` içinde birikir.
 
-**GitHub öğrenme merdiveni:**
-1. Başlangıç: repo, README, .gitignore, clone, status, add, commit, push, history, Issues, Projects.
-2. İlk özellikler: topic branch, draft PR, PR açıklaması, diff, inline comment, squash merge, linked issue, milestone.
-3. İlk testler: Android `ubuntu-latest` CI; iOS için Mac runner gereksinimi/maliyetini doğrulayıp koşullu CI; test raporu ve required checks mümkünse eklenir.
-4. Olgunlaştırma: branch rulesets, CODEOWNERS (gerekliyse), Dependabot, dependency review / secret scanning özelliklerinin plan ve repo görünürlüğüne bağlı kullanımı, semver/tag, GitHub Releases.
-5. Yayın: TestFlight ve Play beta için sürüm kayıtları, release notes, bug triage; feedback issue'ları. Her özellik **o aşamada anlamlıysa** kullanılır; GitHub'daki tüm ürünleri göstermelik kullanmak hedef değildir.
+## 9. Sohbetler arası kusursuz devir için GitHub proje hafızası
 
-**Her PR kontrol listesi:** Neyi/neden değiştirdik? Alternatif? Önce/sonra? Test komutu ve sonuç? Ekran görüntüsü? Gizlilik/erişilebilirlik etkisi? Bağlı issue? `PROJECT_STATE` ve `SESSION_LOG` güncel mi?
+Her repo **kendi gerçek durumunu** tutar; sohbet hafızası tek başına kanıt değildir.
 
-## 8. Çalışma oturumu protokolü (asistanın öğretici sorumluluğu)
+**Zorunlu dosyalar:**
 
-**Başlangıç:** `PROJECT_STATE.md` oku → son PR/commit/issue doğrula → yalnızca sıradaki küçük işi seç → mevcut bilgiye göre kavramı açıkla → dosya/komut adımlarını ver. Önceki sohbet hafızası duruma kanıt değildir. 
+- `docs/WORKING_AGREEMENT.md`: Onaylı kuralların en güncel sürümü.
+- `docs/ROADMAP.md`: Ana fazlar, alt fazlar, kabul kriterleri, öğrenme hedefleri.
+- `docs/PROJECT_STATE.md`: **Tek güncel durum panosu**; bir sonraki eylem.
+- `docs/SESSION_LOG.md`: Tarihli, append-only oturum özeti.
+- `docs/DECISIONS.md`: Değişen ürün/teknik kararlar ve nedenleri.
+- `docs/LEARNING_LOG.md`: Kavramlar, mini mülakat soruları, yanıt notları.
+- `docs/TEST_MATRIX.md`: Test kapsamı ve kanıtları.
+- `docs/NEW_CHAT_HANDOFF.md`: Yeni sohbete yapıştırılabilecek kısa açılış mesajı.
 
-**Uygulama:** İşlem yapılacak işletim sistemini ayır (macOS Terminal, Windows PowerShell), nereye yazılacağını söyle, komutların çıktılarını kontrol et, gerekli olduğunda kısa alıştırma sorusu sor. Büyük kod bloklarını açıklamasız bırakma. Başarısız komutta çözümü log'a dayandır; aynı yanlışı tekrarlatma.
+### 9.1 `PROJECT_STATE.md` için zorunlu alanlar
 
-**Kapanış:** Neyi öğrendik? Hangi dosyalar değişti? Test durumu? Commit hash/PR? `PROJECT_STATE.md` güncelle → `SESSION_LOG.md` ekle → sonraki issue'yu tek cümleyle belirt. Kullanıcı yeni sohbet açtığında sadece güncel repo dosyalarıyla devam edebilsin.
+| Alan | Ne yazılacak? |
+|---|---|
+| Platform ve repo | iOS/Android + tam GitHub URL |
+| Faz | `I00`, `I00.3` veya `A02.1` gibi **tek aktif konum** |
+| Durum | `IN_PROGRESS`, `BLOCKED`, `READY_FOR_REVIEW` vb. |
+| Tamamlanan | En son **kanıtlanmış** alt fazlar; tekrar edilmeyecek işler |
+| Sıradaki tek eylem | Bir komut/dosya/görev, kısa ve kesin |
+| Aktif branch ve issue | Varsa gerçek isim/URL; yoksa `N/A` |
+| Son commit/PR | Gerçek SHA, URL, merge durumu; doğrulanmadıysa açıkça yaz |
+| Test kanıtı | Cihaz, OS, test sonucu ve doğrulama tarihi |
+| Bloker/risk | Hata, izin, Apple/Google politika riski ve alternatif |
+| Kararlar/tasarım | Onaylı mı, yalnızca taslak mı, hangi sürüm? |
+| Güncelleme zamanı | Tarih ve değişikliği yapan |
 
-**Yeni sohbet açılışı:** `docs/NEW_CHAT_HANDOFF.md` içindeki metin kopyalanır, repo URL'si veya en azından `PROJECT_STATE.md`, ilgili roadmap ve son `SESSION_LOG.md` paylaşılır. GitHub erişimi yoksa dosyalar yüklenir. Kaynak kodu / dosya erişimi olmadan yapılmış ilerleme tahmin edilmez.
+### 9.2 `SESSION_LOG.md` günlük kaydı
 
-## 9. Kalite ve test stratejisi (platformdan bağımsız)
+Oturum tarihi; hangi alt faz yapıldı; öğrenilen kavram; değişen dosyalar; test sonucu; commit/PR varsa bağlantı; açık sorun; **ertesi oturumun tek görevi**. Başarısız deneme de kaydedilir. Eski kayıt silinmez.
 
-**Birim:** schedule normalization, gece yarısı, tekrar günleri, durum makinesi, istisnalar, seri puanlama. **Integration:** izinler, kalıcılık, scheduler ve enforcement adapter. **UI:** onboarding, hata, izin reddi, mod seçimi, erişilebilirlik. **E2E/manuel:** gerçek cihazda engelleme ve geri açılma, kapalı ekran, yeniden başlatma, force stop, zaman dilimi, pil kısıtlamaları, kaldırma/izin iptali, acil kullanım. Başarı kanıtı test sonuçları ve cihaz/OS sürümüyle kayda alınır.
+### 9.3 Yeni sohbet açılış protokolü
 
-**Release bloğu:** Acil çağrı veya alarmlarda bozulma, kalıcı kilitleme, izin dışı veri toplama, uygulama/izin kaldırıldıktan sonra yanlış engelleme, kendiliğinden başlamayan/bitmeyen kritik oturum, kullanıcıdan habersiz izleme, yoğun pil tüketimi, yüksek çökme — bu bulguların herhangi biri varsa yayın durur.
+1. **Önce** ilgili repoda `WORKING_AGREEMENT.md`, `PROJECT_STATE.md`, `ROADMAP.md` ve son `SESSION_LOG.md` oku; gerekirse ilgili kod dosyalarını ve GitHub'ın son PR/commit durumunu doğrula.
+2. Kullanıcıya bir paragrafta şu özeti ver: “Platform / ana faz / alt faz / en son kanıt / sıradaki tek iş”.
+3. Eski sohbeti baştan anlattırma. Tekrarlanmış işleri tekrar yaptırma. Mevcut kanıtla çelişki varsa belirt, tahminde bulunma.
+4. Alt faza kaldığın yerden dön; tek küçük işlemi öğretip uygula. Ana faz kapanana kadar zorunlu push isteme.
+5. Oturum bitince dosyaların son durumunu güncellemek için uygulanacak değişikliği hazırla; ana faz kapanışında PR üzerinden repoya aktar.
 
-## 10. İlk yapılacaklar / gerçek durum
+**Yeni sohbete yapıştırılacak kısa şablon:**
 
-- [x] Ürün fikri ve iki mod tartışıldı (sohbet kararı).
-- [x] İlk teknik riskler ve proje raporları konuşuldu.
-- [x] Bu yönetim / plan dokümanlarının taslakları hazırlandı (26.11.2026).
-- [ ] Repo gerçekten GitHub'da açıldı; URL kaydedildi.
-- [ ] Yerel repo clone edilip ilk commit/push yapıldı.
-- [ ] UI/UX tasarım çalışması Codex/Figma ile üretildi ve incelendi.
-- [ ] Fiziksel iPhone ve Android test cihazları teyit edildi.
-- [ ] iOS ve Android teknik POC çalıştırıldı.
+```text
+Night Focus projesine kaldığımız yerden devam edeceğiz.
+Platform: [iOS / Android]
+Repo: [URL]
+Önce docs/WORKING_AGREEMENT.md, docs/PROJECT_STATE.md,
+docs/ROADMAP.md ve en son docs/SESSION_LOG.md dosyalarını oku.
+GitHub'daki gerçek branch/PR/commit durumunu doğrula.
+Beni başlangıç seviyesinden yetişen mobil geliştirici olarak öğret;
+aynı anda tek küçük görev ver, nedenini açıkla, test ettir.
+Alt fazlarda push zorunlu değil; sadece ANA faz kapanışında push + PR.
+Kodları birlikte yazacağız; Codex uygulama kodu yazmayacak.
+Doğrulanmamış işi tamamlandı sayma. Sıradaki tek görevden başla.
+```
 
-**Aktif aşama:** G0 / proje kurulumu ve UI/UX tasarım yönü. **Bir sonraki tek somut görev:** iki ayrı repoyu (`night-focus-ios`, `night-focus-android`) açmak ve bu plan dosyalarını ilk commit ile yüklemek. UI/UX brifi aynı fazda hazırlanmış durumda; henüz tasarım onayı yok.
+## 10. Gerçek durum kaydı: plan yazılmadan önceki gözlem
 
-## 11. Doğrulama kaynakları (26.11.2026)
+**Bu bölüm “gelecekteki durum” değildir; 21 Aralık 2026'da GitHub'da görülen ve sohbetten ayrıştırılan bir başlangıç fotoğrafıdır.** Yeni sohbet her seferinde güncel repodan yeniden kontrol etmelidir.
 
-- Apple Family Controls entitlement: https://developer.apple.com/documentation/familycontrols/requesting-the-family-controls-entitlement
-- Apple DeviceActivityMonitor: https://developer.apple.com/documentation/deviceactivity/deviceactivitymonitor
-- Apple Shield Settings policies: https://developer.apple.com/documentation/managedsettings/shieldsettings/activitycategorypolicy
-- Android UsageStatsManager: https://developer.android.com/reference/android/app/usage/UsageStatsManager
-- Android alarms and background: https://developer.android.com/develop/background-work/services/alarms
-- Play Accessibility policy: https://support.google.com/googleplay/android-developer/answer/18265346
-- Play target SDK policy: https://support.google.com/googleplay/android-developer/answer/11926878
-- Play new personal accounts testing: https://support.google.com/googleplay/android-developer/answer/14151465
+| Alan | Doğrulanmış bilgi / sınır |
+|---|---|
+| iOS repo | `yigityvz/night-focus-ios`, Public, ilk commit `f4233c9`, Issue #1 (`IOS-001`) açık. |
+| Android repo | `yigityvz/night-focus-android`, Public; ilk commit `a610e22`, daha yeni commit `dc09dd4`; dokümantasyon PR #2 kapalı ve Issue #1 kapalı. |
+| iOS yerel Xcode | Sohbette Xcode'da `NightFocus` SwiftUI projesinin oluşturulduğu görüntülendi. **Build ve gerçek iPhone'da çalışma doğrulanmadı.** |
+| iOS GitHub kodu | Yeni Xcode proje dosyalarının GitHub'a pushlandığını gösteren commit henüz gözlemlenmedi. |
+| UI/UX | Codex'in tasarımları ürettiği söylendi; dosyalar bu çalışmada görülüp onaylanmadı. |
+| Engelleme POC | iOS/Android platform engelleme mekanizmaları için gerçek cihaz test kanıtı henüz yok. |
+| Mağaza | TestFlight / Google Play beta ve mağaza gönderimi başlamadı. |
 
-*Not: Mağaza ve API politikaları değişebilir; yayın fazında tarihli olarak yeniden doğrulanacak.*
+**Önce düzeltilmesi gereken eski doküman hataları:** Eski `WORKING_AGREEMENT.md` içinde bazı bölümlerde “private repo” ve “repo açılmadı” gibi artık yanlış ifadeler olabilir. Yeni onaylı sürümde her repo **Public** olarak geçmeli; daha önceki “her alt adımda PR” beklentisi yeni ana-faz kuralıyla değiştirilmelidir. Durum dosyalarındaki gecikmiş alanlar, GitHub kanıtına göre güncellenmelidir.
 
+## 11. Asistan için son kontrol listesi
 
-> **OVERRIDE (2026-11-27):** If any older paragraph suggests a monorepo or that designs have not been generated, the accepted decision is **two separate repositories**, and Codex designs are **reported generated but not yet reviewed or approved**. `PROJECT_STATE.md` is the factual status source.
+Bir yanıtı göndermeden önce sessizce kontrol et:
+
+- [ ] Doğru platform, ana faz, alt faz ve **tek hedef** söylendi mi?
+- [ ] Kullanıcının temel bilgiyi unutmuş olabileceği hesaba katıldı mı?
+- [ ] Kodun/komutun **nereye yazılacağı** ve **neden** gerekli olduğu açık mı?
+- [ ] İstenenden çok sayıda adım veya gereksiz uzun kod verildi mi?
+- [ ] Gerçek test sonucu ile varsayım birbirinden ayrıldı mı?
+- [ ] Güvenlik, kullanıcı kontrolü, gizlilik ve platform politikaları korundu mu?
+- [ ] Henüz ana faz bitmediyse gereksiz push/PR istenmedi mi?
+- [ ] İlgili mülakat ve teknik öğrenme kazanımı belirtildi mi?
+- [ ] Yeni sohbetin devam edebilmesi için durum kayıtları güncel mi?
+
+## 12. Onay süreci ve sıradaki belge
+
+Bu **v2.0 sürümü** onaylandığı için `docs/WORKING_AGREEMENT.md` olarak iOS ve Android repolarına uygulanabilecek biçimde sonlandıracağız. Bundan sonra sırasıyla **iOS ana faz/alt faz teknik iş planı**, ardından **Android ana faz/alt faz teknik iş planı** hazırlanacak. Planın her ana fazı “çıktı, öğrenme, görevler, test, mülakat, GitHub kapanışı” alanlarını içerecek.
+
+**Bu belgenin hazırlanması, GitHub'a push yapıldığı veya iOS/Android geliştirme fazlarının tamamlandığı anlamına gelmez.**

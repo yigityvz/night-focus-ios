@@ -1,50 +1,96 @@
-# PROJECT_STATE — Night Focus IOS
+# PROJECT_STATE — Night Focus iOS
 
-**Last checked:** 2026-11-27  
-**GitHub user:** `yigityvz` (verified through connected GitHub tool)  
-**Verified repository:** `https://github.com/yigityvz/night-focus-ios` — PUBLIC, default branch `main`, size 0, verified 2026-11-27  
-**Active phase:** I00 / repository bootstrap — IN PROGRESS  
-**Active issue:** `SETUP-IOS-001` (planned; issue not created, connector write returned 403)  
-**Next single action:** Create the first local commit from this starter folder and push to `https://github.com/yigityvz/night-focus-ios`; verify it on GitHub.
+**Last checked:** 2026-12-22
+**Repository:** https://github.com/yigityvz/night-focus-ios
+**Visibility:** PUBLIC
+**Default branch:** main
+**Working agreement:** v2.0 — APPROVED
+**Roadmap:** v2.0 — APPROVED
+**Current stage:** Project preparation — IN PROGRESS
+**Development entry point:** I00.1 — NOT STARTED
+**Active development issue:** #1 — IOS-001
 
 ## Evidence register
 
-| Area | Status | Evidence |
-|---|---|---|
-| Product concept | DECIDED | Strict + Flexible Mode; local-first, emergency-safe |
-| Native platform | DECIDED | Swift + SwiftUI |
-| Teaching approach | DECIDED | ChatGPT teaches; no Codex app code |
-| Separate repos | DECIDED | One iOS and one Android repo instead of previous monorepo |
-| UI/UX in Codex | REPORTED CREATED, NOT REVIEWED | User said design created; no design output/link examined or committed |
-| Design approval | PENDING | Need screenshots/Figma link/assets; verify flows, accessibility and platform constraints |
-| GitHub repo | CREATED / PUBLIC | Verified https://github.com/yigityvz/night-focus-ios via linked GitHub connector on 2026-11-27; no files/commits visible yet |
-| Native project | NOT STARTED | No Xcode/Gradle project committed |
-| FamilyControls / DeviceActivity / ManagedSettings physical iPhone blocking PoC | NOT TESTED | No real-device result |
-| Unit/UI/integration tests | NOT STARTED | No builds/tests yet |
-| Store submission | NOT STARTED | No TestFlight/Play submission |
+| Area | Status |
+|---|---|
+| Product concept | DECIDED |
+| Swift + SwiftUI | DECIDED |
+| Separate native repositories | DECIDED |
+| Educational development workflow | APPROVED |
+| Working agreement v2.0 | APPROVED |
+| iOS roadmap v2.0 | APPROVED |
+| Android roadmap v2.0 | APPROVED |
+| GitHub repository | CREATED / PUBLIC |
+| Initial repository commit | VERIFIED |
+| Native Xcode project | CREATED LOCALLY / UNTRACKED |
+| Physical iPhone build | NOT VERIFIED |
+| Codex UI/UX designs | REPORTED CREATED / NOT REVIEWED |
+| Blocking feasibility | NOT TESTED |
+| Automated tests | NOT STARTED |
+| Store distribution | NOT STARTED |
 
-## Current Git/GitHub evidence
+## Git/GitHub evidence
 
-- Default branch: `main` (verified)
-- Last commit SHA: N/A
-- Open issue: N/A
-- Open PR: N/A
-- CI run URL: N/A
-- App version/build: N/A
-- Physical test device and OS version: not confirmed
+- Last verified remote commit: f4233c9
+- Verification date: 2026-12-22
+- Preparation branch: docs/preparation-v2
+- Development branch: feat/ios-foundation
+- Development issue: https://github.com/yigityvz/night-focus-ios/issues/1
+- Issue state: OPEN
+- Native project directory: NightFocus/
+- Preparation PR: pending
+- Successful build evidence: none
+- CI evidence: none
 
-## Accepted / proposed decisions
+## Accepted decisions
 
-**Accepted:** distinct repositories; native app code authored with educational ChatGPT support; Codex only design; GitHub per phase; Strict + Flexible; local-first; emergency-safe non-coercive exit.
+- iOS development first; Android development later.
+- Native Swift and SwiftUI application.
+- Local-first MVP.
+- Strict and Flexible modes.
+- Emergency access and safe device-owner exit.
+- ChatGPT provides educational coding guidance.
+- User writes and executes application code.
+- Codex is reserved for UI/UX design.
+- Main phases contain smaller learning and implementation phases.
+- Push, PR and merge only at main phase completion.
+- Local checkpoints are allowed during subphases.
+- Preparation documentation is a separate Git workflow.
 
-**Proposed / validation pending:** 60-second reflection exit, streak response, design style, final minimum OS, and exact blocking mechanisms. Treat platform feasibility as unverified.
+## Pending validation
 
-## Next 3 actions
+- Physical iPhone build and signing.
+- Minimum supported iOS version.
+- FamilyControls entitlement and authorization.
+- ManagedSettings and DeviceActivity feasibility.
+- Strict Mode limitations and safe exit behavior.
+- Existing UI/UX design review.
+- Final early-exit and streak rules.
+- App Store distribution requirements.
 
-1. `SETUP-IOS-001`: Push starter docs to existing PUBLIC repository, record first commit SHA.
-2. `DES-IOS-001`: Review existing Codex designs (do not regenerate), track required corrections; record approved design link and export versions.
-3. `IOS-001`: Create an Xcode SwiftUI project; first build with proof and educational explanation.
+## Next single action
 
-## Update rule before every handoff
+Complete the preparation documentation workflow.
 
-Update **last checked**, active phase, issue, branch, real commit SHA, tests (with outcome), blockers and **one next action**. Add an append-only entry in `SESSION_LOG.md`. All statuses must be backed by GitHub or test evidence.
+After preparation is merged, start a new development
+conversation at I00.1 and verify the existing local project.
+
+Do not delete or recreate the existing Xcode project
+without inspecting it first.
+
+## Handoff rules
+
+Before every handoff, record:
+
+- Active main phase and subphase.
+- Completed tasks and supporting evidence.
+- Local branch, issue and last verified commit.
+- Uncommitted and unpushed changes.
+- Build and test results.
+- Learning outcomes and technical decisions.
+- Blockers and next single action.
+
+Never mark an unverified task as completed.
+Append session history to SESSION_LOG.md.
+Follow WORKING_AGREEMENT.md and ROADMAP.md.
